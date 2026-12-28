@@ -1,5 +1,5 @@
 const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],arrow='<svg class="ne"><use href="#arr"/></svg>';
-const services=['제품 기획과 브랜드 디자인','제품 촬영과 상세페이지','자사몰 제작','주문·물류 자동화','온라인 판매 준비','판매 비용 점검'].map(n=>[n])
+const services=['제품 기획과 브랜드 디자인','제품 촬영과 상세페이지','자사몰 제작','주문·배송 자동화','온라인 판매 준비','판매가·비용 점검'].map(n=>[n])
 const data={5:['무료 폰트 라이브러리','개발','서체 검색 · 웹서비스','fonts.jpg','글꼴을 설치하기 전에 문구를 비교하려면?','Google Fonts 목록과 자체 관리 서체를 한 화면에서 탐색하도록 만들었습니다. 글꼴 종류별로 필터를 적용하고 같은 문구를 여러 서체로 비교할 수 있습니다.',2,[['fonts.jpg','검색과 분류, 문구 미리보기를 한 화면에서 제공하는 실제 서비스 화면']]]}
 const img=(src,alt)=>'<img loading="lazy" src="assets/'+src+'" alt="'+alt+'">';
 const nav=q('nav'),menu=q('#menu'),modal=q('dialog');
@@ -76,10 +76,10 @@ if(q('#steps')){
 }
 if(q('#pathButtons')){
  const paths=[
- {label:'온라인 판매 준비',short:'판매할 상품과 포장 정하기',ask:'매장과 납품 위주인데, 온라인 판매는 어디서부터 시작할까요?',title:'첫 판매에 적합한 상품을 고릅니다.',desc:'택배로 보내기 좋은 상품을 골라 한 번에 살 수량과 배송비를 정합니다. 포장을 디자인하고 주문 페이지를 만듭니다.',result:'판매처 선정안 · 포장 시안 · 첫 상품 상세페이지',topics:[4,1],visual:'scene.webp',alt:'까치산 김치찌개 파우치와 조리 예시',example:1,link:'까치산 온라인 전환 사례'},
- {label:'판매 비용 점검',short:'원가와 수수료, 배송비 계산',ask:'주문은 들어오는데, 한 건을 팔면 얼마나 남을까요?',title:'판매처와 상품 구성에 따라 얼마가 남는지 계산합니다.',desc:'원가와 수수료, 포장·배송비, 광고비를 반영해 상품별로 얼마가 남는지 비교합니다. 고객이 우리 제품을 선택할 이유가 잘 보이도록 포장과 상세페이지를 다듬고, 주문서에 같은 내용을 거듭 입력하는 작업부터 자동화합니다.',result:'상품별 비용 내역 · 브랜드 개선안 · 주문 정리 양식',topics:[5,3],visual:'37663437.jpg',alt:'상품 포장과 라벨 디자인 사례',example:3,link:'주문당 비용 계산하기'},
- {label:'자사몰·재구매',short:'첫 구매부터 재주문까지',ask:'첫 구매 고객이 우리 쇼핑몰을 다시 찾게 하려면 어떻게 해야 할까요?',title:'다시 찾아와 주문하기 쉬운 자사몰을 만듭니다.',desc:'고객이 어떤 경로로 방문하고 어디에서 구매를 멈추는지 살펴봅니다. 상품 비교와 옵션 선택을 쉽게 만들고, 자주 사는 상품을 다시 주문할 때 거치는 단계를 줄입니다.',result:'자사몰 화면 설계 · 구매 과정 개선 · 재구매 지표 점검',topics:[2],visual:'nine/asready.jpg',alt:'자사몰 맞춤형 상품 옵션 설정 화면',example:0,link:'주문제작 편집기 사례'},
- {label:'주문·물류 자동화',short:'주문 수집과 송장 등록',ask:'여러 쇼핑몰의 주문을 한 번에 처리할 수 있을까요?',title:'여러 판매처의 주문을 한 번에 정리합니다.',desc:'같은 상품이 쇼핑몰마다 다른 이름으로 팔려도 창고에서는 한 품목으로 집계합니다. 배송이 시작되면 송장번호를 각 쇼핑몰에 돌려보냅니다.',result:'상품 코드 연결표 · 출고 절차 설계 · 물류 연동 범위',topics:[3],visual:'warehouse8.jpg',alt:'출고 예시',link:'물류센터 연동 보기'}
+ {label:'온라인 판매 준비',short:'메뉴와 포장 정하기',ask:'매장에서 팔던 음식을 택배로 팔고 싶어요.',title:'한 상자에 뭘 담을지부터 정합니다.',desc:'메뉴판과 포장 사진을 보며 택배로 팔 메뉴를 고릅니다. 한 팩의 양과 가격, 발송 요일을 정하고 손님이 주문할 페이지를 만듭니다.',result:'포장 디자인 · 상품 촬영 · 상세페이지',topics:[4,1],visual:'scene.webp',alt:'까치산 김치찌개 파우치와 조리 예시',example:1,link:'까치산 김치찌개 사례'},
+ {label:'판매가·비용 점검',short:'묶음 할인과 배송비',ask:'두 개를 사면 무료 배송을 해도 될까요?',title:'한 개와 두 개를 팔 때 각각 얼마가 남는지 비교합니다.',desc:'실제 정산서에서 판매 수수료를 확인하고 매입가와 포장비, 택배비, 광고비를 뺍니다. 이 금액을 보고 묶음 가격과 무료 배송 기준을 정합니다.',result:'주문당 비용 비교표 · 묶음 가격 제안',topics:[5],visual:'37663437.jpg',alt:'상품 포장과 라벨 디자인 사례',example:3,link:'직접 계산해 보기'},
+ {label:'자사몰 제작',short:'상품 선택과 결제',ask:'주문이 들어올 때마다 전화로 옵션을 다시 확인해요.',title:'주문 화면에서 필요한 정보를 한 번에 받습니다.',desc:'꽃집이라면 한 송이씩 고르는 손님과 꽃다발을 추천받고 싶은 손님에게 서로 다른 주문 화면이 필요합니다. 자주 받는 질문을 바탕으로 선택 항목을 만들고 휴대폰에서 결제까지 확인합니다.',result:'쇼핑몰 디자인 · 주문 화면 개발 · 결제 테스트',topics:[2],visual:'nine/asready.jpg',alt:'자사몰 맞춤형 상품 옵션 설정 화면',example:0,link:'주문 제작 앱 보기'},
+ {label:'주문·배송 자동화',short:'주문 정리와 송장 등록',ask:'판매처마다 주문서를 내려받고 송장번호를 다시 입력해요.',title:'여러 곳에서 받은 주문을 한 번에 정리합니다.',desc:'판매처마다 이름이 다른 상품도 물류센터에서 쓰는 품목과 수량으로 바꿉니다. 연동이 가능한 곳은 주문 정보를 센터로 보내고, 발송 후에는 송장번호를 쇼핑몰에 자동으로 등록합니다.',result:'주문서 자동 정리 · 물류센터 연결 · 시험 주문',topics:[3],visual:'warehouse8.jpg',alt:'출고 예시',link:'출고 과정 보기'}
  ];
  const letters='ABCD',holder=q('#pathButtons'),panel=q('#pathDetail'),chip=q('#selectedPath');
  holder.innerHTML=paths.map((p,i)=>btn('<b>'+letters[i]+'</b><span>'+p.label+'<small>'+p.short+'</small></span>','data-path="'+i+'" aria-controls="pathDetail"')).join('');
@@ -87,7 +87,7 @@ if(q('#pathButtons')){
  const p=paths[i];
  all('[data-path]').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
  const example=p.example===3?'<a href="tools.html#margin">주문당 비용 계산하기 ↗</a>':p.example==null?'<a href="system.html#logistics">'+p.link+arrow+'</a>':'<button data-case="'+p.example+'">'+p.link+arrow+'</button>';
- panel.innerHTML='<div class="pathPic path'+i+'">'+path8(i)+'</div><div class="pathText"><small>'+p.ask+'</small><h3>'+p.title+'</h3><p>'+p.desc+'</p><div class="deliver"><b>작업 예시</b> '+p.result+'</div><div class="pathActions"><button id="consult" class="pill">이 내용으로 상담하기 '+arrow+'</button>'+example+'<a class="depth" href="stage-'+letters[i].toLowerCase()+'.html">작업 범위와 일정 →</a></div></div>';
+ panel.innerHTML='<div class="pathPic path'+i+'">'+path8(i)+'</div><div class="pathText"><small>'+p.ask+'</small><h3>'+p.title+'</h3><p>'+p.desc+'</p><div class="deliver"><b>맡길 수 있는 일</b> '+p.result+'</div><div class="pathActions"><button id="consult" class="pill">이 내용으로 상담하기 '+arrow+'</button>'+example+'<a class="depth" href="stage-'+letters[i].toLowerCase()+'.html">작업 범위와 일정 →</a></div></div>';
  q('#consult').onclick=()=>{
  leadPath=p;chip.hidden=false;chip.textContent='상담 주제　'+p.label+'　×';
  all('[data-pick]').forEach((b,n)=>b.setAttribute('aria-pressed',p.topics.includes(n)));
@@ -103,18 +103,18 @@ if(q('#pathButtons')){
 }
 
 function cell8(n){return '<span class="cell8" aria-hidden="true" style="background-position:'+n%3*50+'% '+Math.floor(n/3)*50+'%"></span>'}
-function path8(i){if(i===0)return '<img class="shot8" src="assets/pouch.webp" alt="까치산 공통 파우치">';return '<img class="shot8" src="assets/lite/'+['','37663437','6633607','warehouse8'][i]+'.webp" alt="'+['','브랜드 색상 검토','온라인 구매 과정','물류센터 재고 선반'][i]+'">'}
+function path8(i){if(i===0)return '<img class="shot8" src="assets/portfolio/stew.webp" alt="화곡동 식당의 김치찌개">';return '<img class="shot8" src="assets/lite/'+['','37663437','6633607','warehouse8'][i]+'.webp" alt="'+['','브랜드 색상 검토','온라인 구매 과정','물류센터 재고 선반'][i]+'">'}
 function extra8(){return ''}
 if(q('.phaseGrid')){
  let i='abcd'.indexOf(location.pathname.split('stage-')[1][0]),frame=q('.phaseGrid img')
  const scenes=[
- [['pouch','김치찌개 공통 포장'],['lite/5','까치산 매장'],['portfolio/stew','판매용 김치찌개']],
+ [['portfolio/stew','매장에서 팔던 김치찌개'],['pouch','택배용 찌개 포장'],['lite/5','까치산 매장']],
  [['day/works','포장 제작 비용'],['day/day','문구 상품 구성'],['lite/soda','대표 상품 이미지']],
  [['lite/asbuild','꽃 선택과 주문'],['lite/pod-design','주문 제작 편집기'],['lite/pod-phone','휴대폰 주문 화면']],
  [['lite/warehouse8','물류센터'],['lite/pod-orders','주문 목록'],['lite/pod-admin','관리 화면']]
  ]
  frame.outerHTML='<div class="window8"><img class="shot8" alt=""></div>'
- let notes=[['판매 단위를 정하고 한 상자에 담을 수량을 적어 보세요.','포장한 제품을 흔들어 보고 빈틈과 누수를 확인하세요.','휴대폰에서 주문한 뒤 옵션과 배송비가 맞는지 대조하세요.'],['최근 정산서에서 품목별 수수료를 찾아 원가와 합산하세요.','묶음별 배송비를 반영한 뒤에도 이익이 남는 할인 폭을 정하세요.','대표 이미지에서 실제 구매 수량과 내용물이 명확한지 확인하세요.'],['재구매가 많은 상품과 문의가 반복되는 옵션을 모으세요.','상품 선택부터 결제까지 휴대폰으로 따라가 보세요.','기존 고객이 지난 주문과 같은 옵션을 찾을 수 있는지 확인하세요.'],['채널마다 다른 옵션 이름을 창고의 한 품목 코드에 연결하세요.','묶음 수량을 낱개로 바꾼 뒤 실제 재고와 비교하세요.','취소·품절·주소 오류가 있는 주문은 자동 출고에서 제외하세요.']][i]
+ let notes=[['까치산은 식당에서 팔던 김치찌개를 한 팩에 800g씩 담아 판매했습니다.','택배 상자 안에서 제품이 움직이거나 내용물이 새는지 확인합니다.','손님처럼 휴대폰으로 주문해 보고 추가 메뉴 가격과 배송비를 확인합니다.'],['최근 정산서에서 품목별 수수료를 찾아 원가와 합산하세요.','묶음별 배송비를 반영한 뒤에도 이익이 남는 할인 폭을 정하세요.','대표 이미지에서 실제 구매 수량과 내용물이 명확한지 확인하세요.'],['재구매가 많은 상품과 문의가 반복되는 옵션을 모으세요.','상품 선택과 결제 휴대폰으로 따라가 보세요.','기존 고객이 지난 주문과 같은 옵션을 찾을 수 있는지 확인하세요.'],['쇼핑몰과 물류센터가 주문 정보와 송장번호를 주고받을 수 있는지 확인합니다.','묶음 수량을 낱개로 바꾼 뒤 실제 재고와 비교하세요.','취소·품절·주소 오류가 있는 주문은 자동 출고에서 제외하세요.']][i]
  let ol=q('.phaseGrid ol');ol.insertAdjacentHTML('afterend','<p class="check8" aria-live="polite"></p>')
  all('.phaseGrid li').forEach((li,j)=>{li.innerHTML='<button>'+li.textContent+'</button>';li.firstChild.onclick=()=>{all('.phaseGrid li button').forEach((b,k)=>b.setAttribute('aria-pressed',j===k));q('.check8').textContent=notes[j];const [file,alt]=scenes[i][j],asset=q('.window8 img');asset.src='assets/'+file+'.webp';asset.alt=alt}});q('.phaseGrid li button').click()
 }

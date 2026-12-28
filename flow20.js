@@ -1,13 +1,13 @@
 (()=>{
 const $=s=>document.querySelector(s),art=$('.art10'),play=$('#play10'),root=$('#chain10'),buttons=Array.from(root.children)
 if(!art.dataset.fallback&&!matchMedia('(max-width: 1000px), (pointer:coarse)').matches&&!navigator.connection?.saveData){
- const js=document.createElement('script');js.src='journey20.js'
- js.onerror=()=>{document.querySelector('.art10').dataset.fallback='true';const backup=document.createElement('script');backup.src='flow20.js?v=23';document.head.append(backup)}
+ const js=document.createElement('script');js.src='journey20.js?v=24'
+ js.onerror=()=>{document.querySelector('.art10').dataset.fallback='true';const backup=document.createElement('script');backup.src='flow20.js?v=24';document.head.append(backup)}
  document.head.append(js);return
 }
 const motion=matchMedia('(prefers-reduced-motion:reduce)')
 const keys=[0, 3, 7.5, 13, 18, 22.5, 28, 37, 44],stop=[1.4, 6.65, 11.7, 16.7, 21.3, 26.5, 35.8, 41.8]
-const text=["누가 어떤 순간에 이 제품을 찾을지부터 정합니다.", "제품을 안전하게 지키는 구조에 브랜드의 색과 이야기를 담습니다.", "강점은 사진으로 보여 주고, 검색엔진이 읽을 수 있게 상품 정보를 HTML로 씁니다.", "상품 선택부터 장바구니, 결제까지 우리 브랜드에 맞는 자사몰을 만듭니다.", "자사몰에서 아낀 판매 수수료로 물류 위탁 비용을 충당할 수 있는지 따져 봅니다.", "방향을 정하면 숏폼을 자동으로 만들어 여러 채널에 한 번에 올립니다.", "주문이 들어오면 물류센터에서 포장해 고객의 문 앞까지 보냅니다.", "재고가 떨어질 날을 예측해 거래처별로 발주 요청을 준비합니다."]
+const text=["낱개로 팔지 묶어서 팔지 정하고 판매가를 계산합니다.", "배송 중에 깨지거나 새지 않도록 포장하고 브랜드의 색을 담습니다.", "장점은 사진으로 보여 주고, 규격은 검색엔진도 읽을 수 있게 글자로 넣습니다.", "상품을 비교하고 옵션을 고른 뒤 결제할 수 있는 자사몰을 만듭니다.", "자사몰에서 아낀 수수료로 물류비를 얼마나 낼 수 있을지 계산합니다.", "사진과 문구로 영상을 자동 제작해 쇼츠와 릴스에 한 번에 올립니다.", "주문이 들어오면 물류센터에서 포장해 고객에게 바로 보냅니다.", "남은 재고와 하루 판매량을 보고 언제 더 주문해야 할지 계산합니다."]
 const v=document.createElement('video')
 v.muted=true;v.defaultMuted=true;v.playsInline=true;v.loop=true;v.setAttribute('aria-hidden','true');v.poster='assets/lite/flow11.jpg'
 v.disablePictureInPicture=true

@@ -12,7 +12,7 @@ if(survey){
  const guide=[
  ['상품 하나를 정해 포장부터 시험 주문까지 먼저 진행해 보세요.','온라인 판매에 맞는 수량과 가격 정하기','샘플 포장 후 배송해 보기','kkachi.html','까치산 사례'],
  ['매출이 늘어도 남는 돈이 적다면 상품 구성부터 살펴보세요.','정산서로 건당 수수료 확인하기','묶음 구성별로 포장비와 배송비 비교하기','#margin','주문당 비용 계산'],
- ['구매 과정이 길어지는 지점을 찾아 재구매가 쉬운 자사몰을 설계하세요.','자주 묻는 옵션과 요청 정리하기','모바일에서 첫 주문과 재주문 비교하기','asflower.html','애즈플라워 사례'],
+ ['손님이 지난번에 산 상품을 다시 주문해 보세요. 같은 옵션을 쉽게 찾을 수 있나요?','자주 묻는 옵션과 요청 정리하기','모바일에서 첫 주문과 재주문 비교하기','asflower.html','애즈플라워 사례'],
  ['주문을 옮겨 적는 일부터 줄이고 취소·품절 건은 따로 확인하세요.','판매처별 상품 번호와 창고 코드 연결하기','출고 전 수량과 취소 내역 점검하기','system.html#system','출고 과정 살펴보기']]
  function advise(){
   const ans=many('input:checked',survey).map(x=>+x.value)
@@ -21,14 +21,14 @@ if(survey){
   if(ans.length<3)return
   const [selling,costs,delay]=ans,i=!selling?0:!costs?1:delay?3:2
   const [line,a,b,url,label]=guide[i]
-  const title=['온라인 판매 준비','브랜드와 수익성 점검','자사몰과 재구매','주문·물류 자동화'][i]
+  const title=['온라인 판매 준비','판매가·비용 점검','자사몰 제작','주문·배송 자동화'][i]
   const extra=i===1&&delay?'주문 정리 시간도 길다고 하셨으니, 비용을 점검한 뒤 출고 자동화도 함께 살펴보세요.':''
   add(result,`<div class="as23 answer23"><div><h3>${title}</h3><p>${line} ${extra}</p><ol><li>${a}</li><li>${b}</li></ol></div><div><a href="stage-${letters[i]}.html">작업 범위 보기 ↗</a><a href="${url}">${label} ↗</a><a href="plan.html?track=${letters[i]}">일정 짜기 ↗</a><button class="cta23" id="diag23">이 결과로 문의하기 ↘</button></div></div>`)
   one('#diag23').onclick=()=>inquire('진단 결과　'+title+'\n'+['온라인 판매 중','상품별 비용 파악','주문 정리 지연'].map((x,k)=>x+' '+(ans[k]?'예':'아니요')).join(' · '),i)
  }
  survey.onchange=advise;advise()
  const margin=one('#margin'),hours=one('#hours')
- margin.insertAdjacentHTML('afterend',`<section class="as23 analysis23"><div class="asLine23"><h3>판매가를 바꾸면 얼마나 달라질까요?</h3><button id="base23">현재 조건 저장</button></div><div class="fields23">${field('goal23','건당 목표 잔액 (원)',8000)}${field('volume23','월 주문 수 (건)',300,1,100000)}</div><div id="price23" aria-live="polite"></div><p>입력한 비용과 수수료만 적용합니다. ‘현재 조건 저장’을 누른 뒤 판매가나 원가를 바꾸면 두 조건을 비교할 수 있습니다. 저장한 값은 이 페이지를 닫으면 사라집니다.</p><div class="asLine23"><button id="priceFile23">계산 내역 저장 ↓</button><button id="priceAsk23">비용 점검 문의 ↘</button></div></section>`)
+ margin.insertAdjacentHTML('afterend',`<section class="as23 analysis23"><div class="asLine23"><h3>판매가를 바꾸면 얼마나 달라질까요?</h3><button id="base23">현재 조건 저장</button></div><div class="fields23">${field('goal23','한 건에 남기고 싶은 금액 (원)',8000)}${field('volume23','월 주문 수 (건)',300,1,100000)}</div><div id="price23" aria-live="polite"></div><p>입력한 비용과 수수료만 적용합니다. ‘현재 조건 저장’을 누른 뒤 판매가나 원가를 바꾸면 두 조건을 비교할 수 있습니다. 저장한 값은 이 페이지를 닫으면 사라집니다.</p><div class="asLine23"><button id="priceFile23">계산 내역 저장 ↓</button><button id="priceAsk23">판매가 상담 ↘</button></div></section>`)
  let base,current
  const figure=(title,amount,negative=false)=>`<div><small>${title}</small><b class="${negative?'down23':''}">${amount}</b></div>`
  function price(){
@@ -43,15 +43,15 @@ if(survey){
   while(low<high){const mid=Math.floor((high+low)/2);if(net(mid)>=goal)high=mid;else low=mid+1}
   const left=net(a),total=left*count,target=net(low)>=goal?low:null
   current=[a,b,c,d,e,r,fee(a),left,count,total,goal,target??'범위 초과']
-  out.innerHTML=`<div class="stats23">${figure('목표 잔액을 위한 최저 판매가',target===null?'1억 원 이내 불가':won(target))}${figure('월 예상 잔액',won(total),total<0)}${figure('목표 대비 한 건당 차이',won(left-goal),left<goal)}</div>`
+  out.innerHTML=`<div class="stats23">${figure('목표 금액을 남기려면 최소',target===null?'1억 원 이내 불가':won(target))}${figure('한 달 동안 남는 금액',won(total),total<0)}${figure('목표 대비 한 건당 차이',won(left-goal),left<goal)}</div>`
   if(base){
    const diff=total-base[9]
-   add(out,`<div class="change23"><b>저장한 조건과 비교</b><p>판매가 ${won(base[0])} → ${won(a)}　·　주문 수 ${num(base[8])} → ${num(count)}건</p><p>월 잔액 ${won(base[9])} → ${won(total)}　<strong>${diff===0?'변동 없음':won(Math.abs(diff))+(diff>0?' 증가':' 감소')}</strong></p><button id="forget23">비교 해제 ×</button></div>`)
+   add(out,`<div class="change23"><b>저장한 조건과 비교</b><p>판매가 ${won(base[0])} → ${won(a)}　·　주문 수 ${num(base[8])} → ${num(count)}건</p><p>월간 합계 ${won(base[9])} → ${won(total)}　<strong>${diff===0?'변동 없음':won(Math.abs(diff))+(diff>0?' 증가':' 감소')}</strong></p><button id="forget23">비교 해제 ×</button></div>`)
    one('#forget23').onclick=()=>{base=null;price()}
   }
  }
  one('#base23').onclick=()=>{base=current.slice();price()}
- one('#priceFile23').onclick=()=>save('주문당비용비교',[['조건','판매가','원가','포장','배송','광고','수수료율(%)','수수료','건당 잔액','월 주문','월 잔액','건당 목표','최저 판매가'],...(base?[['저장',...base]]:[]),['현재',...current]])
+ one('#priceFile23').onclick=()=>save('주문당비용비교',[['조건','판매가','원가','포장','배송','광고','수수료율(%)','수수료','한 건에 남는 금액','월 주문','월간 합계','건당 목표','최저 판매가'],...(base?[['저장',...base]]:[]),['현재',...current]])
  one('#priceAsk23').onclick=()=>inquire('월 주문 '+num(current[8])+'건을 기준으로 판매가와 비용 구조를 비교하고 싶습니다.',1)
  margin.addEventListener('input',price);margin.addEventListener('reset',()=>setTimeout(price));one('.fields23').oninput=price;price()
  hours.insertAdjacentHTML('afterend',`<section class="as23 analysis23"><h3>업무 시간을 비용으로 환산해 보세요.</h3><div class="fields23">${field('hourValue23','시간당 비용 (원)',15000,0,1000000)}${field('monthly23','월 이용료 (원)',50000)}${field('setup23','초기 구축비 (원)',1500000)}</div><div id="roi23" aria-live="polite"></div><p>시간 차이에 시간당 비용을 곱하고 월 이용료를 뺀 예상치입니다. 인건비가 그대로라면 현금 지출이 줄어드는 대신 다른 업무에 쓸 시간이 생깁니다.</p><div class="asLine23"><button id="timeFile23">계산 내역 저장 ↓</button><a href="system.html#system">주문 자동화 살펴보기 ↗</a></div></section>`)

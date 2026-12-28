@@ -9,9 +9,9 @@ async function copy(btn,value){
  catch{window.prompt('아래 내용을 선택해 복사하세요.',value)}
 }
 const entries=[
-['kkachi','까치산 냉면·김치찌개','식품 · 온라인 판매 준비','첫 생산 때 포장재 발주량이 부담되는 가게','김치찌개와 참치김치찌개에 공통 파우치를 쓰고 메뉴를 구별했습니다.','패키징 · 상세페이지 · QR 안내물','portfolio/stew','a'],
-['maker','메이커브릿지','인쇄 · 주문 제작 앱','카페24에서 주문마다 도안을 따로 받는 인쇄소','고객이 직접 꾸민 도안을 주문과 함께 확인할 수 있습니다.','웹 편집기 · 인쇄 미리보기 · 주문 연동','portfolio/charm','c'],
-['asflower','애즈플라워','꽃 · 맞춤형 자사몰','취향과 예산이 다른 고객을 응대하는 꽃집','한 송이씩 조합하거나 추천받고, 완성된 꽃다발을 바로 고를 수도 있습니다.','꽃 조합 · 추천 · 완제품 주문','portfolio/bloom','c'],
+['kkachi','까치산 냉면·김치찌개','식당 · 택배 판매','식당을 찾았던 손님이 집에서도 같은 메뉴를 주문할 수 있게 하려면?','돼지고기 김치찌개와 참치 김치찌개를 택배 상품으로 만들고, 매장에서 주문 페이지로 바로 연결되는 QR 안내물을 제작했습니다.','상품 구성 · 포장 디자인 · 조리 영상 · 판매 페이지','portfolio/stew','a'],
+['maker','메이커브릿지','카페24 앱스토어 · 주문 제작','주문은 쇼핑몰로, 사진은 메신저로 따로 받을 때','고객이 사진과 글을 넣고 주문하면 판매자가 주문 내역에서 해당 시안과 파일을 확인합니다.','사진·문구 편집 · 인쇄 미리보기 · 제작 파일','portfolio/charm','c'],
+['asflower','애즈플라워','꽃집 · 쇼핑몰 제작','꽃을 직접 고르는 손님도, 추천받고 싶은 손님도 있을 때','꽃을 한 송이씩 조합하거나 선물할 사람에 맞춰 추천받고, 완성된 꽃다발을 바로 살 수도 있게 만들었습니다.','꽃 고르기 · 선물 추천 · 꽃다발 주문','portfolio/bloom','c'],
 ['desk','Desk & Day','문구 · 생활용품','종류가 많은 상품을 찾기 쉽게 보여 주고 싶은 브랜드','용도와 가격으로 고르고 상품 조합을 비교해 장바구니에 담습니다.','상품 검색 · 정렬 · 장바구니','day/day','c'],
 ['fold','FOLD / 03','패키징 · 기업 홈페이지','견적 요청마다 규격과 사양을 다시 확인하는 제조사','규격과 수량에 맞춰 예상 제작비를 보고 사양서를 저장할 수 있습니다.','제작 공정 · 견적 계산 · 사양서','day/works','b'],
 ['soda','PLOP','음료 · 3D 쇼핑몰','제품을 체험하는 방식으로 소개하고 싶은 브랜드','캔을 돌려 보고 맛의 차이를 비교한 뒤 묶음 수량을 고릅니다.','3D 제품 · 게임 · 맛 비교','lite/soda','c'],
@@ -37,7 +37,7 @@ const clean=ids=>[...new Set(Array.isArray(ids)?ids:[])].filter(id=>catalog.has(
 let saved=clean(get('saved',[]))
 const chosen=()=>saved.map(k=>catalog.get(k))
 const projectLink=v=>'https://save-as.me/'+v.url
-const topicNames=['온라인 판매 준비','판매 비용 점검','자사몰 제작','주문·물류 자동화']
+const topicNames=['온라인 판매 준비','판매가·비용 점검','자사몰 제작','주문·배송 자동화']
 const consultLink=v=>'index.html?case='+encodeURIComponent(v.id)+'#contact'
 const icon='<svg width="18" height="20" viewBox="0 0 20 22" aria-hidden="true"><path d="M4 2h12v17l-6-4-6 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'
 const dialogs=document.createElement('dialog')
@@ -64,7 +64,7 @@ function toggle(id){
 const caseCard=v=>`<article><div><img src="${v.img}" alt=""><div><small>${v.tag}</small><b>${v.name}</b></div><button data-save23="${v.id}">×</button></div><p>${v.who}</p><p>${v.how}</p><strong>${v.scope}</strong><a href="${v.url}">사례 열기 ↗</a></article>`
 function compare(){
  note.hidden=true;clearTimeout(timer)
- dialogs.innerHTML=`<div class="asInner23"><div class="asLine23"><h2>관심 사례 <em>${saved.length}</em></h2><button data-close23>닫기 ×</button></div>${saved.length?`<div class="compare23">${chosen().map(caseCard).join('')}</div><div class="asLine23"><button id="share23">목록 링크 복사</button><a href="${one('#contact')?'#contact':'index.html#contact'}" id="planInquiry23">선택한 사례로 문의하기 ↗</a></div>`:'<p>작업 이미지의 책갈피를 눌러 최대 6개까지 담으세요. 분야별로 제작 범위와 이용 방식을 비교할 수 있습니다.</p><a href="work.html#work" data-close23>작업 사례 보기 →</a>'}</div>`
+ dialogs.innerHTML=`<div class="asInner23"><div class="asLine23"><h2>관심 사례 <em>${saved.length}</em></h2><button data-close23>닫기 ×</button></div>${saved.length?`<div class="compare23">${chosen().map(caseCard).join('')}</div><div class="asLine23"><button id="share23">목록 링크 복사</button><a href="${one('#contact')?'#contact':'index.html#contact'}" id="planInquiry23">선택한 사례로 문의하기 ↗</a></div>`:'<p>마음에 드는 사진의 책갈피를 누르세요. 최대 6개까지 모아서 어떤 작업을 했는지 비교할 수 있습니다.</p><a href="work.html#work" data-close23>작업 사례 보기 →</a>'}</div>`
  if(!dialogs.open)dialogs.showModal()
  many('[data-close23]',dialogs).forEach(b=>b.onclick=()=>dialogs.close())
  if(saved.length){
@@ -97,7 +97,7 @@ if(work){
   cards.push({frame,v,group:a.closest('[data-collection]'),text:[v.name,v.tag,v.scope,v.how,v.who,a.textContent,id].join(' ').toLowerCase().replace(/\s/g,'')})
  }
  const head=one('.scHead14')
- head.insertAdjacentHTML('afterend',`<div class="finder23"><label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input type="search" aria-label="작업 사례 검색" placeholder="업종·작업명 검색" maxlength="42"></label><button data-compare23>${icon} 관심 사례 <b data-count23></b></button><button id="filterLink23" aria-label="검색 결과 링크 복사" title="검색 결과 링크 복사"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 7l3-3a5 5 0 1 1 7 7l-4 4a5 5 0 0 1-7-1M14 17l-3 3a5 5 0 1 1-7-7l4-4a5 5 0 0 1 7 1"/></svg></button></div><div class="hits23" hidden><span aria-live="polite"></span><button>전체 보기 ↺</button></div>`)
+ head.insertAdjacentHTML('afterend',`<div class="finder23"><label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><input type="search" aria-label="작업 사례 검색" placeholder="예) 식당, 인쇄, 꽃집" maxlength="42"></label><button data-compare23>${icon} 관심 사례 <b data-count23></b></button><button id="filterLink23" aria-label="검색 결과 링크 복사" title="검색 결과 링크 복사"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 7l3-3a5 5 0 1 1 7 7l-4 4a5 5 0 0 1-7-1M14 17l-3 3a5 5 0 1 1-7-7l4-4a5 5 0 0 1 7 1"/></svg></button></div><div class="hits23" hidden><span aria-live="polite"></span><button>전체 보기 ↺</button></div>`)
  const input=one('.finder23 input'),choices=many('[data-choose]'),hits=one('.hits23')
  const allowed=x=>choices.some(b=>b.dataset.choose===x)?x:'all'
  let key=allowed(params.get('view'))
@@ -138,7 +138,7 @@ if(work){
 }
 if(['maker','asflower','kkachi'].includes(page)){
  const v=catalog.get(page),next=entries.slice(0,3).map(t=>catalog.get(t[0])).filter(t=>t.id!==page)
- one('footer').insertAdjacentHTML('beforebegin',`<section class="caseEnd23"><small>프로젝트 요약</small><h2>${v.scope}</h2><p>${v.how}</p><div class="asLine23"><button data-save23="${v.id}">${icon} 관심 사례</button><a href="${consultLink(v)}">비슷한 작업 문의하기 ↗</a></div><div class="pairLinks23">${next.map(t=>`<a href="${t.url}"><img src="${t.img}" loading="lazy" alt=""><span>${t.name}<small>${t.tag} ↗</small></span></a>`).join('')}</div></section>`)
+ one('footer').insertAdjacentHTML('beforebegin',`<section class="caseEnd23"><small>세이브애즈가 맡은 일</small><h2>${v.scope}</h2><p>${v.how}</p><div class="asLine23"><button data-save23="${v.id}">${icon} 관심 사례</button><a href="${consultLink(v)}">우리 가게도 상담하기 ↗</a></div><div class="pairLinks23">${next.map(t=>`<a href="${t.url}"><img src="${t.img}" loading="lazy" alt=""><span>${t.name}<small>${t.tag} ↗</small></span></a>`).join('')}</div></section>`)
  many('a[href="index.html#contact"]').forEach(a=>a.href=consultLink(v))
 }
 window.AS23={get,put,download,copy,one,many,catalog,chosen,projectLink,params,topicNames,toast,page,compare}
