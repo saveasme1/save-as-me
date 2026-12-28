@@ -1,0 +1,78 @@
+@media(max-width:900px),(pointer:coarse){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ button,a,input,select{touch-action:manipulation}
+ #menu,#play10,#copyMail,#close,.movieKey,.jid button,.views button,.entry button,#reset7,.eat10 button,.gallery10 dialog button{min-width:44px;min-height:44px}
+ #nav a,.pathActions button,.pathActions a,#topics button,.filters button,.lablinks a,.jump,.online,footer a,.back a,.silk11 button,.choice11 button,.jnav button,.dinner11 button,.dinner11 a,.menu11 a,#platter11,.popBase button,.swatches11 button,.jcopy a,.flavs button,.meter button,.row>a,.studioLink9,#survey label{display:inline-flex;align-items:center;min-height:44px}
+ .silk11 button{display:flex}.entry button,.filters button,.popBase button,.swatches11 button,.flavs button{min-width:44px;justify-content:center}
+ input:not([type=radio]):not([type=checkbox]),select,.tools7 input,.tools7 select,#orders9 select{font-size:16px!important;min-height:44px}
+ #card7,.fly7 canvas{touch-action:none}
+ .home7 header a,body:is(.soda,.pearl,.press,.dam,.forno,.miel) header a,.gallery10 header a,.story9 header a{min-height:44px;display:inline-flex;align-items:center}
+ body:is(.soda,.pearl,.press,.dam,.forno,.miel) header{padding-block:8px!important}
+ .fly7 .pitch h1{width:max-content;max-width:88%;transform-origin:top left}
+ .fly7 .flavs button{width:44px;height:44px}
+ .swatches11{flex-wrap:wrap}.detail form .cta,.detail form output{min-height:48px}
+ .detail form output{display:inline;min-height:0}
+ #chain10 button{min-height:48px}
+ #step10{font-size:14px}
+ #nav.open{max-height:calc(100dvh - 68px);overflow-y:auto;overscroll-behavior:contain}
+ .home7 .dinner11{gap:8px}
+ .bakeGrid .scatter button{touch-action:manipulation}
+ .tools7 input[type=color]{padding:3px}
+ .narrow .entry{min-width:0;overflow-wrap:anywhere}
+ .narrow .entry>div{min-width:0}
+ .narrow .entry button{padding:6px 8px}
+ .narrow .entry b{font-size:15px}
+}
+@media(max-width:480px){
+ .home7 .silk11 button{display:inline-flex}
+ .entry button{font-size:14px}
+ .narrow .entry{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px 14px;align-items:center}
+ .narrow .entry>.pic,.narrow .entry>img{width:62px;height:auto;max-width:100%}
+ .narrow .entry>b{grid-column:2;text-align:right}
+ .narrow .entry>div:not(.pic){line-height:1.7}
+ .narrow .entry button{margin:6px 2px 0}
+ .home7 .dinner11{gap:5px;padding:7px 5px}
+ #stage .cta{white-space:normal}
+ .show10 #step10{min-height:48px}
+}
+@media(max-width:380px){
+ .stage10 h1{font-size:clamp(30px,9.2vw,35px);margin:8px 0}
+ .stage10 p{font-size:14px;line-height:1.46}
+ .flow10{padding:12px 0 8px}
+ .art10{height:clamp(148px,28svh,211px)}
+ #chain10{margin-top:5px}
+ #chain10 button{padding:5px 0;gap:3px;font-size:12px}
+ #step10{font-size:13px}
+ .pop11 .taste11{height:235px}
+ .home7 .swatches11 button{font-size:11px;padding-inline:6px}
+ .home7 .dinner11{font-size:12px}
+ body:is(.soda,.pearl,.press,.dam,.forno,.miel) header{gap:6px;font-size:12px}
+ body:is(.soda,.pearl,.press,.dam,.forno,.miel) header nav{gap:10px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .flow10{padding:9px 0 3px}.stage10{display:grid;grid-template-columns:40% 60%;min-height:0}
+ .stage10 h1{font-size:clamp(24px,4.4vw,38px);margin:6px 0;line-height:1.05}
+ .stage10 h1 br{display:block}.stage10 p{font-size:13px;line-height:1.45}
+ .stage10 a,.stage10 .key10{display:none}
+ .stage10 .art10{height:clamp(144px,43svh,220px)}
+ #step10{font-size:12px;line-height:1.4;padding:0 6px}
+ #chain10{margin-top:8px;display:grid;grid-template-columns:repeat(7,1fr)}
+ #chain10 button,#chain10 button:nth-child(5){grid-column:span 1;padding:5px 0;font-size:12px;gap:3px}
+ #chain10 button svg{width:18px;height:18px}
+ .fly7{min-height:330px}
+}
+
+.watch12{width:100%;min-width:0;max-width:100%;margin:auto;position:relative}.watch12 video{display:block;cursor:pointer}.noir9>.watch12{padding:0}.watch12 .bar12{display:flex;align-items:center;gap:9px;background:#121a2c;color:#fff;padding:3px 6px;font:600 13px Arial,sans-serif;letter-spacing:0}
+.watch12 .bar12 button{display:grid;place-items:center;min-width:44px;height:44px;background:transparent;color:inherit;font:600 18px Arial,sans-serif;padding:0;border:none;border-radius:6px;cursor:pointer}
+.watch12 .bar12 input[type=range]{position:static;appearance:auto;flex:1;min-width:0;width:100%;height:44px;padding:0;margin:0;opacity:1;accent-color:#97bcff;touch-action:pan-y;cursor:pointer}
+.watch12:fullscreen{height:100%;display:flex;flex-direction:column;background:black}.watch12:fullscreen video{height:0;flex:1;margin:0;object-fit:contain;max-height:none}
+@media(max-width:850px){.fly7 .pitch h1{width:fit-content;transform:none;font-size:min(15vw,11vh)}.sw9 a{min-height:44px;display:flex;align-items:center}.soda .essay .photos{scrollbar-width:thin;padding-bottom:14px}.soda .essay .photos:focus-within{outline-offset:3px}}
+@media(max-width:380px){.home7 .silk11 button{margin-inline:4px}.home7 .choice11{gap:9px;font-size:13px}.home7 .cream11 h1{font-size:16vw}.narrow .entry button{margin:3px 0}}
+
+@media(max-width:900px),(pointer:coarse){
+ .phaseGrid li button,.phaseGrid button,.lablinks button,.jcopy a,.noodles a,.story .copy a,body>header>a:not(.brand){min-height:44px;display:inline-flex;align-items:center}
+ .phaseGrid li button{width:100%;text-align:left}
+ .soda .variant9 #spin{background:color-mix(in srgb,var(--juice) 30%,white)}
+}
+
+@media(max-width:900px),(pointer:coarse){#credit{min-height:44px}.jcopy .jnav button{min-width:44px;justify-content:center}}

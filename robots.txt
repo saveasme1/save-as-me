@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://save-as.me/sitemap.xml

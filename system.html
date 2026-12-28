@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+<title>세이브애즈 — 자동화 계획</title><link rel="stylesheet" href="company13.css">
+<meta content="세이브애즈는 상품 기획과 패키지 디자인, 촬영과 상세페이지, 온라인 스토어 구축과 주문 관리 기능을 만듭니다." name="description"/>
+<link href="assets/disk.png" rel="icon"/>
+<script defer="" src="site.js"></script>
+<script defer="" src="nine.js"></script><link rel="canonical" href="https://save-as.me/system.html"></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arr" viewbox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"></path></symbol>
+<symbol id="brand" viewbox="0 0 40 40"><circle cx="20" cy="20" fill="currentColor" r="20" stroke="none"></circle><path d="M9 10h19l3 3v17H9Zm6 0v8h10v-8M14 30v-7h12v7" stroke="white" stroke-linejoin="round" stroke-width="2.4"></path></symbol>
+</svg>
+<header><div class="wrap bar">
+<a aria-label="세이브애즈 홈" class="brand" href="index.html"><svg><use href="#brand"></use></svg>SAVE AS</a>
+<nav id="nav"><a href="index.html#about">회사 소개</a><a href="index.html#services">단계별 안내</a><a href="work.html">작업 사례</a><a aria-current="page" href="system.html">운영 자동화</a><a href="tools.html">진단·계산기</a><a href="lab10.html">실험실</a></nav><a class="inquiry" href="#contact">프로젝트 문의 <svg class="ne"><use href="#arr"></use></svg></a>
+<button aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기" id="menu"><i></i><i></i></button>
+</div></header>
+<main id="home"><section class="tint"><div class="wrap block"><div class="eyebrow">주문·배송 자동화</div><h1>여러 쇼핑몰의 주문을<br/><em>한 번에 정리합니다.</em></h1><p>판매처마다 상품명이 달라도 같은 상품이면 출고 수량을 합산합니다.</p></div></section><section class="wrap block" id="system"><div class="eyebrow">주문 처리 예시</div><h2>지금 바로 보낼 주문은 몇 건일까요?</h2><p>엽서 재고를 바꿔 보세요. 오늘 보낼 수 있는 주문과 재고가 부족한 주문을 나눠 보여드립니다.</p><div class="ops9"><div><h3>쇼핑몰에서 들어온 주문</h3><div id="orders9"></div><label>오늘 보낼 수 있는 엽서 <input id="stock9" max="99999" min="0" step="1" type="number" value="110"/> 장</label></div><div><h3>창고에 전달할 내용</h3><div aria-live="polite" id="result9"></div><button class="pill" id="download9">출고표 CSV 저장 ↓</button></div></div><p>접수 순서대로 한 주문 전체를 보낼 수 있을 때만 재고에서 뺍니다. 재고가 모자라면 해당 건은 보류하고 다음 주문을 확인합니다.</p><a class="jump" href="tools.html#hours">직접 옮겨 적는 시간을 계산해 보기 ↗</a></section>
+<section class="vision"><div class="wrap block"><div class="eyebrow">앞으로 만들 기능　 /　 개발 목표</div><h2>상품 정보 한 번으로<br/>등록부터 발주까지</h2>
+<p class="lead">반복 업무의 80% 이상을 자동화하는 것이 목표입니다. 아래는 개발 계획을 설명하는 예시입니다.</p><div class="simulation"><div id="steps"></div><div aria-live="polite" id="stage"></div></div></div></section>
+<section class="wrap block"><div class="eyebrow">보관과 배송을 맡길 때</div><h2>택배를 맡기면, 누가 어디까지 해 줄까요?</h2><div class="partners"><div><img alt="물류센터 지게차 입고" class="log9" loading="lazy" src="assets/lite/15016531.webp"/><h3>물류센터에 보관과 배송 맡기기 · 3PL</h3><p>물류사에 보관·포장·배송을 맡길 때는 자사몰의 상품 옵션과 물류센터의 품목 코드를 먼저 맞춥니다. 주문을 전달하고 송장번호와 남은 재고를 돌려받도록 연동을 설계합니다.</p></div><div><img alt="컨테이너 운송 거점" class="log9" loading="lazy" src="assets/lite/7519245.webp"/><h3>여러 창고와 배송사 연결하기 · 4PL</h3><p>창고와 배송사가 늘어나면 어느 곳에서 출고할지 정하는 기준이 필요합니다. 물류 운영을 총괄하는 파트너와 함께 재고, 마감 시간, 배송 지역에 따른 배정과 예외 처리 방식을 정합니다.</p></div></div><p>물류사별 API와 주문 파일 형식에 따라 자동화할 수 있는 범위를 먼저 확인합니다.</p></section><div class="wrap"><a class="jump" href="tools.html#hours">우리 회사에서 줄일 수 있는 시간 계산하기 →</a></div></main><section id="contact"><div class="wrap block split"><div><div class="eyebrow">상담 안내</div><h2>프로젝트 문의</h2><p>문의할 항목을 선택하면 메일에 자동으로 입력됩니다.</p>
+<div id="topics"></div></div>
+<div class="contacts"><a href="mailto:saveasme1@gmail.com" id="mail">메일로 문의하기 <svg class="ne"><use href="#arr"></use></svg></a><div>saveasme1@gmail.com <button id="copyMail">주소 복사</button></div><a href="tel:07079549987">070-7954-9987 <svg class="ne"><use href="#arr"></use></svg></a></div></div></section>
+<footer class="wrap"><strong>세이브애즈</strong><a href="#home">맨 위로 ↑</a></footer>
+<dialog aria-labelledby="caseTitle"><div class="dialogBar"><strong>SAVE AS</strong><button aria-label="상세 보기 닫기" id="close">닫기　×</button></div><div id="content"></div></dialog>
+</body></html>

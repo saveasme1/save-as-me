@@ -1,0 +1,1 @@
+Saveas Text is a renamed subset of Pretendard Variable with static weights 450 and 750. Copyright and license are in ../LICENSE-Pretendard.txt (SIL Open Font License 1.1).

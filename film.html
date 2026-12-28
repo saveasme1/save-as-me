@@ -1,0 +1,9 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit® — In Rotation</title><link rel="stylesheet" href="orbit.css"><link rel="stylesheet" href="read13.css"><body class="film">
+<header><a class="log" href="orbit.html">Orbit®</a><a href="work.html#stores">작업 사례</a><a href="orbit.html">3D 스토어 ↗</a></header>
+<section class="movie"><video src="assets/lite/orbit8.mp4" poster="assets/orbit0.jpg" autoplay muted playsinline loop></video><div class="director"><small>DESIGN FILM　 /　T–01　　00:12</small><h1>In Rotation</h1><div class="tracks"><button>01　색</button><button>02　원</button><button>03　선</button><button>04　균형</button><button id="pause">정지 Ⅱ</button></div></div></section>
+<section id="design"><img src="assets/lite/8197345.webp" alt="녹음실에서 작업하는 모습"><article><small>BEHIND THE FORM</small><h2>소리가<br>머무는 자리.</h2><p>한 장의 레코드가 그리는 원, 그 위를 따라가는 가느다란 선. 테이블 위에 남는 두 가지 모양을 중심으로 플레이어를 디자인했습니다.</p><a href="orbit.html">내 공간에 맞는 색 고르기 ↗</a></article></section>
+<script>
+let v=document.querySelector('video'),b=document.querySelector('#pause'),tracks=[...document.querySelectorAll('.tracks button:not(#pause)')]
+function state(){b.textContent=v.paused?'재생 ▶':'정지 Ⅱ';tracks.forEach((a,i)=>a.setAttribute('aria-pressed',i===Math.floor(v.currentTime/3)))}
+tracks.forEach((a,i)=>a.onclick=()=>{v.currentTime=i*3;state()});b.onclick=()=>v.paused?v.play():v.pause();v.onplay=v.onpause=v.ontimeupdate=state;if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause()}state()
+</script></body></html>
