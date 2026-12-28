@@ -34,6 +34,7 @@ modal.addEventListener('play',e=>all('video').forEach(v=>{if(v!==e.target)v.paus
 q('#topics').innerHTML=services.map(([n])=>btn(n,'data-pick="'+n+'"')).join('');
 let leadPath=null;
 function compose(){
+ if(window.AS23?.refreshBrief)return AS23.refreshBrief();
  const ix=all('[data-pick][aria-pressed="true"]').map(b=>b.dataset.pick).join(', ')||'프로젝트';
  const subject=leadPath?leadPath.label:ix;
  const greeting=leadPath?'안녕하세요. '+leadPath.label+' 상담을 요청합니다.\n\n현재 고민\n'+leadPath.ask+'\n\n상담 분야\n'+ix:'안녕하세요. '+ix+' 관련해 문의드립니다.';
@@ -102,14 +103,20 @@ if(q('#pathButtons')){
 }
 
 function cell8(n){return '<span class="cell8" aria-hidden="true" style="background-position:'+n%3*50+'% '+Math.floor(n/3)*50+'%"></span>'}
-function path8(i){return i===0?cell8(1):'<img class="shot8" src="assets/lite/'+['','37663437','6633607','warehouse8'][i]+'.webp" alt="'+['','브랜드 색상 검토','온라인 구매 과정','물류센터 재고 선반'][i]+'">'}
+function path8(i){if(i===0)return '<img class="shot8" src="assets/pouch.webp" alt="까치산 공통 파우치">';return '<img class="shot8" src="assets/lite/'+['','37663437','6633607','warehouse8'][i]+'.webp" alt="'+['','브랜드 색상 검토','온라인 구매 과정','물류센터 재고 선반'][i]+'">'}
 function extra8(){return ''}
 if(q('.phaseGrid')){
  let i='abcd'.indexOf(location.pathname.split('stage-')[1][0]),frame=q('.phaseGrid img')
- frame.outerHTML='<div class="window8">'+path8(i)+'</div>'
+ const scenes=[
+ [['pouch','김치찌개 공통 포장'],['lite/5','까치산 매장'],['portfolio/stew','판매용 김치찌개']],
+ [['day/works','포장 제작 비용'],['day/day','문구 상품 구성'],['lite/soda','대표 상품 이미지']],
+ [['lite/asbuild','꽃 선택과 주문'],['lite/pod-design','주문 제작 편집기'],['lite/pod-phone','휴대폰 주문 화면']],
+ [['lite/warehouse8','물류센터'],['lite/pod-orders','주문 목록'],['lite/pod-admin','관리 화면']]
+ ]
+ frame.outerHTML='<div class="window8"><img class="shot8" alt=""></div>'
  let notes=[['판매 단위를 정하고 한 상자에 담을 수량을 적어 보세요.','포장한 제품을 흔들어 보고 빈틈과 누수를 확인하세요.','휴대폰에서 주문한 뒤 옵션과 배송비가 맞는지 대조하세요.'],['최근 정산서에서 품목별 수수료를 찾아 원가와 합산하세요.','묶음별 배송비를 반영한 뒤에도 이익이 남는 할인 폭을 정하세요.','대표 이미지에서 실제 구매 수량과 내용물이 명확한지 확인하세요.'],['재구매가 많은 상품과 문의가 반복되는 옵션을 모으세요.','상품 선택부터 결제까지 휴대폰으로 따라가 보세요.','기존 고객이 지난 주문과 같은 옵션을 찾을 수 있는지 확인하세요.'],['채널마다 다른 옵션 이름을 창고의 한 품목 코드에 연결하세요.','묶음 수량을 낱개로 바꾼 뒤 실제 재고와 비교하세요.','취소·품절·주소 오류가 있는 주문은 자동 출고에서 제외하세요.']][i]
  let ol=q('.phaseGrid ol');ol.insertAdjacentHTML('afterend','<p class="check8" aria-live="polite"></p>')
- all('.phaseGrid li').forEach((li,j)=>{li.innerHTML='<button>'+li.textContent+'</button>';li.firstChild.onclick=()=>{all('.phaseGrid li button').forEach((b,k)=>b.setAttribute('aria-pressed',j===k));q('.check8').textContent=notes[j];q('.window8').style.setProperty('--scale',1+j*.11)}});q('.phaseGrid li button').click()
+ all('.phaseGrid li').forEach((li,j)=>{li.innerHTML='<button>'+li.textContent+'</button>';li.firstChild.onclick=()=>{all('.phaseGrid li button').forEach((b,k)=>b.setAttribute('aria-pressed',j===k));q('.check8').textContent=notes[j];const [file,alt]=scenes[i][j],asset=q('.window8 img');asset.src='assets/'+file+'.webp';asset.alt=alt}});q('.phaseGrid li button').click()
 }
 const observer8=new IntersectionObserver(rows=>rows.forEach(({target:v,isIntersecting:on})=>{if(on&&!navigator.connection?.saveData&&!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{});else v.pause()}))
 all('.photo video,.featureFilm8 video,.caseGrid9 video').forEach(v=>observer8.observe(v))

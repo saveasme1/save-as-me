@@ -12,7 +12,7 @@ for(let f of document.forms){
  let [a,b,c,d,e,r]=[...f.querySelectorAll('input')].map(t=>t.valueAsNumber),out=f.querySelector('output')
  if(!f.checkValidity()){out.textContent='입력값의 단위와 범위를 확인해 주세요.';return}
  if(f.id==='margin'){
- let fee=Math.round(a*r/100),left=a-b-c-d-e-fee
+ let fee=Math.floor((a*Math.round(r*100)+5000)/10000),left=a-b-c-d-e-fee
  out.innerHTML='<b>'+fmt(left)+'원</b>판매 수수료 '+fmt(fee)+'원'+(a?' · 판매가 대비 잔액 '+fmt(left/a*100)+'%':'')+'<span class="eq9">상품값 '+fmt(a)+'원 − 매입 '+fmt(b)+'원 − 포장 '+fmt(c)+'원 − 배송 '+fmt(d)+'원 − 광고 '+fmt(e)+'원 − 수수료 '+fmt(fee)+'원<br>수수료는 '+fmt(a)+'원 × '+r+'%를 원 단위로 반올림한 금액입니다.</span>'
  }else{
  let n=a*b/3600

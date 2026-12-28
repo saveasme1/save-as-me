@@ -5,18 +5,19 @@
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
 
 <title>숏폼 일괄 배포와 물류 자동화 | 세이브애즈</title><link rel="stylesheet" href="company13.css">
-<meta content="세이브애즈는 상품 기획과 패키징 디자인, 촬영과 상세페이지, 온라인 스토어 구축과 주문 관리 기능을 만듭니다." name="description"/>
+
 <link href="assets/disk.png" rel="icon"/>
-<script defer="" src="site.js?v=15"></script>
-<script defer="" src="nine.js"></script><link rel="canonical" href="https://save-as.me/system.html"><link rel="stylesheet" href="ops15.css"><script defer src="ops15.js"></script></head>
+<script defer="" src="site.js?v=23"></script>
+<script defer="" src="nine.js"></script><link rel="stylesheet" href="ops15.css"><script defer src="ops15.js"></script>
+<link rel="canonical" href="https://save-as.me/system.html"><meta name="description" content="숏폼 일괄 배포와 주문 처리를 직접 살펴보고, 물류비와 재고 소진일, 발주할 시점을 계산해 보세요."><meta property="og:title" content="숏폼 일괄 배포와 물류 자동화 | 세이브애즈"><meta property="og:description" content="숏폼 일괄 배포와 주문 처리를 직접 살펴보고, 물류비와 재고 소진일, 발주할 시점을 계산해 보세요."><meta property="og:url" content="https://save-as.me/system.html"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:image" content="https://save-as.me/assets/lite/warehouse8.webp"><link href="studio23.css" rel="stylesheet"><link href="flow23.css" rel="stylesheet"><link href="extra23.css" rel="stylesheet"></head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="arr" viewbox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"></path></symbol>
 <symbol id="brand" viewbox="0 0 40 40"><circle cx="20" cy="20" fill="currentColor" r="20" stroke="none"></circle><path d="M9 10h19l3 3v17H9Zm6 0v8h10v-8M14 30v-7h12v7" stroke="white" stroke-linejoin="round" stroke-width="2.4"></path></symbol>
 </svg>
-<header><div class="wrap bar">
+<a class="skip23" href="#home">본문으로 건너뛰기</a><header><div class="wrap bar">
 <a aria-label="세이브애즈 홈" class="brand" href="index.html"><svg><use href="#brand"></use></svg>SAVE AS</a>
-<nav id="nav"><a href="work.html">작업 사례</a><a href="index.html#services">단계별 안내</a><a href="index.html#about">회사 소개</a><a aria-current="page" href="system.html">운영 자동화</a><a href="tools.html">진단·계산기</a><a href="lab10.html">실험실</a></nav><a class="inquiry" href="#contact">프로젝트 문의 <svg class="ne"><use href="#arr"></use></svg></a>
+<nav id="nav"><a href="work.html">작업 사례</a><a href="index.html#services">단계별 안내</a><a href="index.html#about">회사 소개</a><a aria-current="page" href="system.html">운영 자동화</a><a href="tools.html">진단·계산기</a><a href="lab10.html">실험실</a><a href="plan.html">출시 일정표</a></nav><a class="inquiry" href="#contact">프로젝트 문의 <svg class="ne"><use href="#arr"></use></svg></a>
 <button aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기" id="menu"><i></i><i></i></button>
 </div></header>
 <main id="home"><section class="wrap opsIntro15"><div class="eyebrow">운영 자동화</div><h1>상품을 알리는 일부터<br>고객에게 보내는 일까지.</h1><div class="opsNav15"><a href="#publish">숏폼 일괄 배포 ↓</a><a href="#logistics">물류센터 연동 ↓</a><a href="#system">주문 처리 체험 ↓</a><a href="#supply">물류비·발주 계산 ↓</a></div></section>
@@ -40,7 +41,7 @@
 <p>판매 수수료를 아끼면 창고에 쓸 수 있는 예산도 달라집니다. 아래 숫자는 계산을 돕기 위한 예시입니다. 실제 계약 조건을 넣어 비교해 보세요.</p>
 <div class="panels20">
 <div id="cost20"><h3>자사몰 전환과 물류비</h3><label>월 주문 수 (건)<input type="number" min="1" value="500"></label><label>평균 주문 금액 (원)<input type="number" min="1" value="30000"></label><label>외부 판매처 수수료 (%)<input type="number" min="0" max="100" step="any" value="10"></label><label>자사몰 결제 수수료 (%)<input type="number" min="0" max="100" step="any" value="3"></label><label>월 추가 광고비·운영비 (원)<input type="number" min="0" value="150000"></label><label>월 보관료 (원)<input type="number" min="0" value="100000"></label><label>주문당 포장·출고비 (원)<input type="number" min="0" value="1500"></label><output></output><small>같은 주문량을 전부 자사몰로 옮기는 경우입니다. 양쪽의 택배 운임과 반품 비용이 같다고 가정합니다.</small></div>
-<div id="predict20"><h3>재고 소진일과 발주 시점</h3><label>판매 가능한 재고 (개)<input type="number" min="0" value="180"></label><label>하루 평균 판매량 (개)<input type="number" min="0.01" step="any" value="12"></label><label>주문부터 입고까지 (일)<input type="number" min="0" value="7"></label><label>여유 재고 (개)<input type="number" min="0" value="24"></label><label>거래처 연락 방법<select><option>이메일</option><option>메시지</option><option>주문 플랫폼</option></select></label><output></output><small>판매 속도가 일정하고 추가 입고가 없을 때의 예상입니다. 요청은 전송되지 않습니다.</small><h3>다음 개발 목표</h3><p>거래처마다 정한 방법으로 요청하고, 미리 정한 수량과 금액 한도 안에서 발주서를 자동으로 보내는 기능을 준비합니다.</p></div></div></section>
+<div id="predict20" style="scroll-margin-top:86px"><h3>재고 소진일과 발주 시점</h3><label>판매 가능한 재고 (개)<input type="number" min="0" value="180"></label><label>하루 평균 판매량 (개)<input type="number" min="0.01" step="0.01" value="12"></label><label>주문부터 입고까지 (일)<input type="number" min="0" value="7"></label><label>여유 재고 (개)<input type="number" min="0" value="24"></label><label>거래처 연락 방법<select><option>이메일</option><option>메시지</option><option>주문 플랫폼</option></select></label><output></output><small>판매 속도가 일정하고 추가 입고가 없을 때의 예상입니다. 요청은 전송되지 않습니다.</small><h3>다음 개발 목표</h3><p>거래처마다 정한 방법으로 요청하고, 미리 정한 수량과 금액 한도 안에서 발주서를 자동으로 보내는 기능을 준비합니다.</p></div></div></section>
 <style>
 .ops20{padding-block:6vw;word-break:keep-all;line-height:1.65;scroll-margin-top:90px}.ops20 h2{font-size:clamp(27px,3.3vw,54px);line-height:1.23;letter-spacing:-.065em;margin:20px 0}.panels20{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:24px auto}.panels20>div{border:1px solid #d3dced;border-radius:18px;padding:clamp(14px,3vw,36px)}.panels20 label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0;font-size:15px}.panels20 input,.panels20 select{width:41%;min-width:0;font:inherit;font-size:16px;color:#142132;border:1px solid #bcc9e0;border-radius:7px;background:white;padding:9px}.panels20 output{display:block;white-space:pre-line;background:#eaf2ff;color:#163cad;padding:16px;font-weight:bold;border-radius:10px;margin:20px 0 10px}.panels20 h3{margin:18px 0;font-size:23px}.panels20 small{color:#536275;font-size:14px}@media(max-width:770px){.panels20{grid-template-columns:1fr}.panels20 label{font-size:14px}}
 </style><script>
@@ -53,7 +54,7 @@ for(const box of document.querySelectorAll('.panels20>div')){
    const available=Math.round(a*b*(c-d)/100)-e,cost=f+g*a
    out.textContent='월 수수료 차액에서 추가 비용을 뺀 금액 '+won(available)+'\n월 물류비 '+won(cost)+'\n'+(available>=cost?'남는 예산 ':'추가 부담 ')+won(Math.abs(available-cost))
   }else{
-   const left=Math.floor((a-d)/b-c),days=Math.floor(a/b)
+   const left=Math.floor((a-d)*100/Math.round(b*100)-c),days=Math.floor(a*100/Math.round(b*100))
    out.textContent='예상 소진 시점　'+(days?days+'일 후':'오늘')+'\n'+(left>0?left+'일 뒤 ':'오늘 ')+box.querySelector('select').value+'로 발주 요청 준비'+(left<0?'\n입고 전 재고 부족 가능성 확인 필요':'')
   }
  };box.oninput()
@@ -63,4 +64,4 @@ for(const box of document.querySelectorAll('.panels20>div')){
 <div class="contacts"><a href="mailto:saveasme1@gmail.com" id="mail">메일로 문의하기 <svg class="ne"><use href="#arr"></use></svg></a><div>saveasme1@gmail.com <button id="copyMail">주소 복사</button></div><a href="tel:07079549987">070-7954-9987 <svg class="ne"><use href="#arr"></use></svg></a></div></div></section>
 <footer class="wrap"><strong>세이브애즈</strong><a href="#home">맨 위로 ↑</a></footer>
 <dialog aria-labelledby="caseTitle"><div class="dialogBar"><strong>SAVE AS</strong><button aria-label="상세 보기 닫기" id="close">닫기　×</button></div><div id="content"></div></dialog>
-</body></html>
+<script defer src="projects23.js"></script><script defer src="brief23.js"></script><script defer src="insight23.js"></script></body></html>

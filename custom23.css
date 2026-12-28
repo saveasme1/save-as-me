@@ -1,0 +1,38 @@
+.sample [hidden]{display:none!important}.sample .view23{overflow:hidden;display:grid;place-items:center;width:100%;aspect-ratio:1.25;border-radius:4px;position:relative;cursor:grab;touch-action:pan-y;user-select:none;background-color:#e2e2dc;background-image:linear-gradient(#74766a1a 1px,transparent 1px),linear-gradient(90deg,#74766a1a 1px,transparent 1px);background-size:30px 30px}
+.view23:active{cursor:grabbing}.model23,.model23>div{position:absolute;width:0;height:0;left:50%;top:50%;transform-style:preserve-3d}
+.cap23{transition:transform .4s ease}
+.floor23{position:absolute;top:50%;left:50%;background:#3637374d;height:16%;border-radius:100%;filter:blur(15px)}
+.view23 span{position:absolute;bottom:9px;left:12px;font-size:11px;color:#434736;font-weight:bold;letter-spacing:.09em}
+.sample .pick23,.sample .controls23{display:flex;align-items:center;gap:5px;margin:10px 0;flex-wrap:wrap}
+.sample button{font-size:15px;background:#393d36;min-height:44px;padding:9px 14px;flex:auto}
+.sample button[aria-pressed=true]{color:#241408;background:#ff835f}
+@media(prefers-reduced-motion:reduce){.cap23{transition:none}}
+.bundler23{display:flex;align-items:center;justify-content:space-between;background:#e5edff;margin:18px 0 0;border-radius:12px;padding:18px 22px;font-weight:bold;font-size:18px}
+.bundler23 span{font-size:15px}
+.kit23{padding:10px 0 60px}
+.kit23 h2{margin-bottom:10px}
+.combos23,.buildKit23,.pieces23{display:flex;gap:12px;margin:18px 0;flex-wrap:wrap}
+.buildKit23{display:grid;grid-template-columns:1.7fr 1fr;gap:4%;align-items:start}
+.pieces23{display:grid;grid-template-columns:repeat(3,1fr);margin:0;gap:14px}
+.pieces23 button{display:block;padding:0 0 15px;text-align:left;position:relative;border:2px solid transparent;border-radius:14px;overflow:hidden;color:#12264f;background:#f7f6f0}
+.pieces23 button img{margin:0 0 8px}
+.pieces23 button[aria-pressed=true]{border-color:#2144d6;background:#e5edff}
+.pieces23 button:after{content:'+';position:absolute;right:7px;top:7px;background:#fff;color:#183397;width:30px;line-height:30px;text-align:center;border-radius:50%}
+.pieces23 button[aria-pressed=true]:after{content:'✓';color:white;background:#2144d6}
+.pieces23 :is(b,span){display:block;padding-inline:10px}
+.kit23 aside{position:sticky;top:14px;align-self:start;padding:clamp(16px,2vw,30px);border-radius:18px;background:#f8ef9a}
+.kit23 aside label,#chosen23 div{display:flex;align-items:center;justify-content:space-between}
+.kit23 aside select{background:#fff}
+#chosen23{margin:16px 0}
+#chosen23 div{border-bottom:1px solid #ab994d40;padding-block:3px}
+#chosen23 button{border:0;font-size:20px;padding:6px 12px}
+.meterKit23,.meterKit23 i{display:block;height:9px;background:#fff;border-radius:10px}
+.kit23 .go:disabled{opacity:.48}
+@media(max-width:750px){
+ .bundler23{font-size:15px;padding:14px}.bundler23 span{font-size:13px}
+ .buildKit23{display:block}.combos23{gap:5px}.combos23 button{padding:10px;font-size:14px}.pieces23{gap:6px}
+ .pieces23 button{font-size:13px;padding:0 0 7px}.pieces23 :is(b,span){padding-inline:4px}.pieces23 b{min-height:42px}
+ .pieces23 button:after{width:23px;line-height:23px;right:3px;top:3px}
+ .kit23 aside{position:static;margin-top:14px}
+ .sample button{padding:8px 10px;font-size:14px}
+}

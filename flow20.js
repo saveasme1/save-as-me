@@ -1,7 +1,9 @@
 (()=>{
 const $=s=>document.querySelector(s),art=$('.art10'),play=$('#play10'),root=$('#chain10'),buttons=Array.from(root.children)
-if(!matchMedia('(max-width: 1000px), (pointer:coarse)').matches&&!navigator.connection?.saveData){
- const js=document.createElement('script');js.src='journey20.js';document.head.append(js);return
+if(!art.dataset.fallback&&!matchMedia('(max-width: 1000px), (pointer:coarse)').matches&&!navigator.connection?.saveData){
+ const js=document.createElement('script');js.src='journey20.js'
+ js.onerror=()=>{document.querySelector('.art10').dataset.fallback='true';const backup=document.createElement('script');backup.src='flow20.js?v=23';document.head.append(backup)}
+ document.head.append(js);return
 }
 const motion=matchMedia('(prefers-reduced-motion:reduce)')
 const keys=[0, 3, 7.5, 13, 18, 22.5, 28, 37, 44],stop=[1.4, 6.65, 11.7, 16.7, 21.3, 26.5, 35.8, 41.8]
@@ -9,7 +11,8 @@ const text=["누가 어떤 순간에 이 제품을 찾을지부터 정합니다.
 const v=document.createElement('video')
 v.muted=true;v.defaultMuted=true;v.playsInline=true;v.loop=true;v.setAttribute('aria-hidden','true');v.poster='assets/lite/flow11.jpg'
 v.disablePictureInPicture=true
-let running=!motion.matches&&!navigator.connection?.saveData,seen=true,current=-1,forced=null
+const lowData=navigator.connection?.saveData||['slow-2g','2g'].includes(navigator.connection?.effectiveType)
+let running=!motion.matches&&!lowData,seen=true,current=-1,forced=null
 v.preload=running?'auto':'none';v.src='assets/lite/flow20.mp4'
 const shot=new Image()
 shot.alt='';shot.hidden=true
@@ -66,7 +69,7 @@ function startAt(){
  setTimeout(()=>{if(expected===forced&&running&&!v.seeking)showMovie()},370)
 }
 buttons.forEach((b,i)=>b.onclick=()=>{
- forced=i;running=!motion.matches&&!navigator.connection?.saveData;show(i)
+ forced=i;running=!motion.matches&&!lowData;show(i)
  still(i);if(!running||v.error){running=false;run();return}
  if(v.readyState>=1)startAt();else{v.preload='auto';v.load()}
 })

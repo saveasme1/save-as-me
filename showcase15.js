@@ -1,14 +1,5 @@
 (()=>{
  const work=document.querySelector('#work')
- const groups=[...work.querySelectorAll('[data-collection]')]
- const choices=[...work.querySelectorAll('[data-choose]')]
- function filter(key){
-  choices.forEach(b=>b.setAttribute('aria-pressed',b.dataset.choose===key))
-  groups.forEach(g=>g.hidden=key!=='all'&&key!==g.dataset.collection)
- }
- choices.forEach(b=>b.onclick=()=>filter(b.dataset.choose))
- window.addEventListener('hashchange',()=>{if(['#deep','#stores','#work','#experiments'].includes(location.hash)){filter('all');document.querySelector(location.hash)?.scrollIntoView()}});function reset(e){if(e.target.closest('a[href="#work"]'))filter('all')}
- document.addEventListener('click',reset)
  if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches&&!navigator.connection?.saveData){
   for(const card of work.querySelectorAll('[data-reel]')){
    let player
