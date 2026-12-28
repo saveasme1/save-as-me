@@ -1,0 +1,38 @@
+.prime14 .mb16{position:relative;min-width:0}
+.mb16>a:first-child{display:block;color:inherit}
+#home .mb16 .scMedia14{background:linear-gradient(145deg,#939bfa,#a9afff)}
+#home .mb16 .free16{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;margin:10px 0 0;border-radius:30px;background:#1747de;color:white;font-size:15px;font-weight:700;letter-spacing:-.025em;line-height:1.35}
+#home .mb16 .free16:hover,.maker .install16:hover{background:#0b2d97;text-decoration:none}
+.maker .studio{grid-template-columns:1.15fr 1fr;gap:6%;padding:clamp(36px,4.8vw,96px) 7vw;background:linear-gradient(115deg,#f3f7ff,#e7edff 55%,#d7deff)}
+.maker .studio>*{min-width:0}
+.maker .studio img{width:100%;max-width:610px;justify-self:center}
+.maker .from16{display:flex;gap:11px;align-items:center;font-size:clamp(16px,1.3vw,22px);color:#1644ce;font-weight:750}
+.maker .from16 span{border-left:1px solid #a8bce8;padding-left:11px;font-size:14px;color:#415880}
+.maker .studio h1{margin:20px 0 18px;font-size:clamp(45px,5.35vw,98px);line-height:1.1}
+.maker .studio h2,.maker .bottom16 h2{font-size:clamp(24px,2.1vw,42px);line-height:1.32;letter-spacing:-.048em;margin:0}
+.maker .studio p,.maker .bottom16 p{font-size:clamp(16px,1.21vw,22px);line-height:1.7;color:#334c73;margin:14px 0 0}
+.maker .trial16{margin-top:24px;border-top:1px solid #c6d2f1;padding-top:20px}
+.maker .trial16 strong{font-size:clamp(19px,1.48vw,29px);letter-spacing:-.035em;color:#143ecc}
+.trial16>div,.bottom16{display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px}
+.trial16>div{margin:12px 0}
+.maker .install16,.maker .try16{display:inline-flex;align-items:center;justify-content:center;min-height:46px;font-size:16px;font-weight:680;letter-spacing:-.035em}
+.maker .install16{color:white;background:#1747de;gap:9px;border-radius:30px;padding:15px 21px}
+.maker .trial16 small{display:block;color:#495c7d;line-height:1.6;font-size:14px;font-weight:500}
+.maker .plan16{font-size:15px;color:#525d78}
+.maker .bottom16{background:#edf2ff;color:#0e224f;border-radius:22px;padding:clamp(26px,4vw,72px);justify-content:space-between;gap:20px}
+@media(max-width:940px){.maker .studio{grid-template-columns:1fr;padding:36px 6vw;gap:30px}.maker .studio img{max-width:480px}.maker .studio p{max-width:43em}}
+@media(max-width:620px){
+ .prime14 .mb16>a:first-child{display:grid;align-items:center;grid-template-columns:39% minmax(0,1fr);gap:14px}
+ .prime14 .mb16 .scInfo14{margin:0;padding-bottom:48px}
+ .prime14 .mb16 .scMedia14{aspect-ratio:1.22}
+ #home .mb16 .free16{position:absolute;bottom:0;left:calc(39% + 14px);margin:0;font-size:14px;min-height:42px;padding:0 15px}
+ .maker .studio{padding:27px 5.5vw;gap:20px}
+ .maker .studio h1{margin:15px 0;font-size:clamp(39px,11vw,54px)}
+ .maker .studio h2,.maker .bottom16 h2{font-size:clamp(20px,5.8vw,30px)}
+ .maker .trial16{padding-top:16px;margin-top:19px}
+ .maker .install16,.maker .try16{width:100%;font-size:clamp(14px,4.12vw,17px)}
+ .maker .trial16>div{gap:2px;margin:10px 0 4px}
+ .maker .trial16 small,.maker .plan16{font-size:14px}
+ .maker .bottom16{padding:23px 16px}
+ .maker .bottom16 .install16{padding-inline:10px}
+}
