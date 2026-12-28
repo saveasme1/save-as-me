@@ -9534,3 +9534,13 @@ dialog.mb-ls{width:100vw;height:100dvh;border-radius:0}
  #zeronMbEditorModal .mb-pc-strip:has(.mb-pc-tools) .mb-pc-sides{flex-direction:column}
  #zeronMbEditorModal .mb-pc-strip .mb-pc-tools{margin:0}
 }
+
+/* Only the alignment controls intercept touches. The grid also spans empty
+   cells directly above the active text on short screens. */
+#zeronMbEditorModal #zeronMbEditorHeadToolsSlot.is-align-open #zeronMbEditorHeadTools,
+#zeronMbEditorModal #zeronMbEditorHeadToolsSlot.is-align-open #zeronMbEditorHeadTools :is(.mb-editor-canvas-fab__align-grid,.mb-editor-align-float__align-row,.mb-editor-canvas-fab__align-extra){
+  pointer-events:none!important;
+}
+#zeronMbEditorModal #zeronMbEditorHeadToolsSlot.is-align-open #zeronMbEditorHeadTools button{
+  pointer-events:auto!important;
+}

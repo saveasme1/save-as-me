@@ -142,7 +142,7 @@ try{
  }
  const observer=new MutationObserver(ready)
  observer.observe($('.infoArea'),{subtree:true,childList:true})
- await script('card/editor.js?v=18');ready()
+ await script('card/editor.js?v=19');ready()
  setTimeout(()=>{if(!started)status.textContent='편집기 연결을 확인하지 못했습니다. 새로고침해 주세요.'},5000)
 }catch(e){status.textContent='편집기 자료를 불러오지 못했습니다. 새로고침해 주세요.';console.error(e)}
 })()

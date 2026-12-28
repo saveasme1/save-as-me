@@ -401,6 +401,7 @@
     .ink i{display:block;width:19px;height:19px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002,0 0 0 2px white,0 0 0 3px #d2d5dc}
     @media(max-width:420px){button{padding:0 4px;gap:3px;font-size:12px}button.action{font-size:11px}}
     @media(pointer:coarse){button{height:39px}}
+    @media(max-width:380px){button[aria-label^="10%"]{font-size:0;gap:0;width:34px}button.action svg{display:none}}
     </style><div role="group" aria-label="선택 개체 편집">
       <button type="button" title="10% 축소" aria-label="10% 축소"><svg viewBox="0 0 16 16"><path d="M2 8h12"/></svg>10%</button>
       <button type="button" title="10% 확대" aria-label="10% 확대"><svg viewBox="0 0 16 16"><path d="M2 8h12M8 2v12"/></svg>10%</button>
@@ -416,6 +417,136 @@
     quality.onclick=()=>{if(current)canvas.mbPanel.open('quality',current)};
     root.appendChild(quality);
     const element=canvas.upperCanvasEl;
+    // Touch editing uses an ordinary textarea. Focus it during the user's tap
+    // so iOS can open its keyboard without waiting for a Fabric render.
+    const edit=document.createElement('button');
+    edit.type='button';
+    edit.textContent='글자 편집';
+    edit.style.cssText='background:#2454d8;color:white;padding-inline:10px;font-size:13px';
+    edit.setAttribute('aria-haspopup','dialog');
+    edit.hidden=true;
+    outline.parentElement.prepend(edit);
+    let writing=null,contact=null,lastTap=null;
+    function writable(o){
+      return !!(o && textType(o) && o.visible!==false && !o.mbTransfer && !o.mbSignature &&
+        !o.mbLayerLocked && !o.mbGuide && !o.mbBackgroundImage && (o.selectable!==false||o.isEditing) &&
+        o.evented!==false && (!hooks.allow || hooks.allow(o)));
+    }
+    function editText(o){
+      if(busy||writing||!writable(o)||o!==canvas.getActiveObject()||!element.isConnected)return;
+      if(o.isEditing)o.exitEditing();
+      const dlg=document.createElement('dialog');
+      dlg.className='mb-object-tools';
+      dlg.setAttribute('aria-label','글자 편집');
+      dlg.style.cssText='position:fixed;inset:0;margin:auto;width:min(410px,92vw);max-width:92vw;max-height:92vh;max-height:92dvh;border:0;border-radius:18px;padding:0;background:#fff;color:#192333;box-shadow:0 12px 60px #10182b40;box-sizing:border-box;overflow:auto';
+      const shell=document.createElement('div');
+      dlg.append(shell);
+      const ui=shell.attachShadow({mode:'open'});
+      ui.innerHTML=`<style>
+        *{box-sizing:border-box;font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+        section{display:grid;gap:14px;padding:20px;text-align:left;letter-spacing:-.02em}
+        label{font-size:18px;font-weight:700;color:#192333}
+        textarea{width:100%;padding:12px;border:1px solid #b7c2d2;border-radius:10px;font-size:18px;line-height:1.5;resize:vertical;color:#171b24;background:#fff;min-height:70px;max-height:30vh;user-select:text;-webkit-user-select:text}
+        textarea:focus{outline:2px solid #2454d8;outline-offset:1px}
+        footer{display:flex;gap:8px}
+        button{flex:1;cursor:pointer;min-height:44px;border:none;border-radius:10px;background:#edf0f6;color:#243049;font-weight:650;font-size:16px;touch-action:manipulation}
+        button:last-child{background:#2454d8;color:#fff;flex:1.5}
+        button:disabled{opacity:.46}
+        @media(max-height:440px){section{padding:12px;gap:9px}textarea{height:76px}}
+      </style><section><label for="copy">글자 편집</label>
+      <textarea id="copy" rows="3" placeholder="문구를 입력하세요" autofocus></textarea>
+      <footer><button type="button">취소</button><button type="button">적용</button></footer></section>`;
+      const field=ui.querySelector('textarea'),[cancel,apply]=ui.querySelectorAll('button');
+      const initial=String(o.text||'');
+      field.value=initial==='텍스트 입력'?'':initial;
+      function check(){apply.disabled=!field.value.trim()}
+      field.addEventListener('input',check);
+      check();
+      function place(){
+        const vv=window.visualViewport;
+        if(!vv||!dlg.open)return;
+        dlg.style.maxHeight=Math.max(120,vv.height-16)+'px';
+        dlg.style.margin='0 auto';
+        dlg.style.top=Math.max(4,vv.offsetTop+(vv.height-dlg.offsetHeight)/2)+'px';
+        dlg.style.bottom='auto';
+      }
+      const vv=window.visualViewport;
+      function dispose(){
+        vv?.removeEventListener('resize',place);
+        vv?.removeEventListener('scroll',place);
+        dlg.remove();
+        if(writing===dlg)writing=null;
+        if(element.isConnected)schedule();
+      }
+      dlg.addEventListener('close',dispose,{once:true});
+      cancel.onclick=()=>dlg.close();
+      apply.onclick=()=>{
+        const value=field.value;
+        if(!value.trim())return;
+        if(o!==canvas.getActiveObject()||!canvas.getObjects().includes(o)||!writable(o)){dlg.close();return}
+        if(value!==initial){
+          hooks.before?.();
+          const center=o.getCenterPoint();
+          o.set('text',value);
+          delete o.mbPrintGlyph;
+          o.initDimensions?.();
+          o.setPositionByOrigin(center,'center','center');
+          o.setCoords();
+          o.fire('changed',{target:o});
+          canvas.fire('text:changed',{target:o});
+          changed(o);
+        }
+        dlg.close();
+      };
+      field.onkeydown=e=>{
+        if(!e.isComposing && e.key==='Enter'&&(e.ctrlKey||e.metaKey)){
+          e.preventDefault();apply.click();
+        }
+      };
+      writing=dlg;
+      document.body.append(dlg);
+      dlg.showModal();
+      vv?.addEventListener('resize',place);
+      vv?.addEventListener('scroll',place);
+      place();
+      field.focus({preventScroll:true});
+      field.select();
+    }
+    edit.onclick=()=>editText(current);
+    function cancelTap(){contact=lastTap=null}
+    function beginTap(e){
+      if(e.touches.length!==1||writing||busy)return cancelTap();
+      const p=e.touches[0];
+      const active=canvas.getActiveObject();
+      const target=active?.isEditing && active.containsPoint(canvas.getScenePoint(e)) ? active : canvas.findTarget(e);
+      if(!writable(target))return cancelTap();
+      contact={target,x:p.clientX,y:p.clientY,id:p.identifier,at:performance.now()};
+    }
+    function moveTap(e){
+      const p=e.touches[0];
+      if(contact && (e.touches.length!==1 || p.identifier!==contact.id ||
+        Math.hypot(p.clientX-contact.x,p.clientY-contact.y)>10))cancelTap();
+    }
+    function endTap(e){
+      const hit=contact,p=e.changedTouches[0],now=performance.now();
+      contact=null;
+      if(!hit||e.touches.length||!p||p.identifier!==hit.id||now-hit.at>450||
+         Math.hypot(p.clientX-hit.x,p.clientY-hit.y)>10)return cancelTap();
+      if(lastTap&&lastTap.target===hit.target&&now-lastTap.at<=480&&
+        Math.hypot(lastTap.x-hit.x,lastTap.y-hit.y)<28&&canvas.getActiveObject()===hit.target){
+        cancelTap();
+        if(e.cancelable)e.preventDefault();
+        editText(hit.target);
+      }else lastTap={...hit,at:now};
+    }
+    const touchEvents=[['touchstart',beginTap],['touchmove',moveTap],['touchcancel',cancelTap],['touchend',endTap]];
+    for(const [event,fn] of touchEvents)element.addEventListener(event,fn,{capture:true,passive:event!=='touchend'});
+    function removeEditing(){
+      for(const [event,fn] of touchEvents)element.removeEventListener(event,fn,true);
+      if(writing)writing.close();
+      cancelTap();
+    }
+
     document.body.appendChild(host);
     let frame=0,busy=false,current=null;
     function hide(){host.style.display='none';current=null}
@@ -433,6 +564,7 @@
       const top=Math.min(...ys),bottom=Math.max(...ys);
       if(bottom<0||top>innerHeight||Math.max(...xs)<0||Math.min(...xs)>innerWidth)return hide();
       current=obj;
+      edit.hidden=!writable(obj);
       outline.hidden=!textType(obj) || (hooks.allowOutline && !hooks.allowOutline(obj));
       const path=obj.type==='path' && Array.isArray(obj.path);
       restore.hidden=!path || (hooks.canRestore && !hooks.canRestore(obj)) ||
@@ -469,7 +601,8 @@
     events.forEach(name=>canvas.on(name,schedule));
     window.addEventListener('resize',schedule);
     window.addEventListener('scroll',schedule,true);
-    canvas.mbQuickTools={hide,schedule,dispose(){
+    canvas.mbQuickTools={hide,schedule,editText,dispose(){
+      removeEditing();
       window.removeEventListener('scroll',schedule,true);
       window.removeEventListener('resize',schedule);
       events.forEach(name=>canvas.off(name,schedule));
@@ -495,7 +628,7 @@
       obj.setPositionByOrigin(center,'center','center');
       changed(obj);
     }
-    host.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation()});
+    host.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')e.preventDefault();e.stopPropagation()});
     host.addEventListener('mousedown',e=>{e.preventDefault();e.stopPropagation()});
     host.addEventListener('click',e=>e.stopPropagation());
     buttons[0].onclick=()=>scale(.9);
