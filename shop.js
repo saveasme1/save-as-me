@@ -167,6 +167,7 @@ function pressStudio7(hero){
  let i,points,boxes,logo,sel,offset
  const value=n=>a('#'+n+'7').value
  function draw(proof=true){
+ if(!c.isConnected)return
  const w=c.width,h=c.height;g.fillStyle=value('bg');g.fillRect(0,0,w,h);g.fillStyle=value('fg');boxes=[]
  points.forEach(([x,y],j)=>{
  x*=w;y*=h;let size=w*(j===0?+value('font'):j===1?4.1:+value('logo'))/100
