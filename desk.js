@@ -15,9 +15,15 @@ function save(){q('#cart').textContent='장바구니 ('+Object.values(bag).reduc
 const image=i=>`<img src="assets/day/d${i}.webp" alt="${goods[i][0]}" width="740" height="740" style="height:auto">`
 function cards(ids){return ids.map(i=>`<a href="#p${i}"><figure>${image(i)}</figure><small>${goods[i][3]}</small><b>${goods[i][0]}</b><span>${won(goods[i][1])}</span></a>`).join('')||'<p>검색 결과가 없습니다.</p>'}
 function catalog(home){
- main.innerHTML=(home?`<section class="hero view"><div><b>01　 /　 COLOR NOTES</b><h1>오늘의 노트는<br>어떤 색인가요?</h1><p>무지, 모눈, 줄지.<br>쓰는 방식에 맞춰 골라 보세요.</p><a href="#p0" class="go">데일리 노트 보기　↗</a></div><img src="assets/day/day.webp" alt="데일리 노트, 트리오 펜과 메모 패드"></section>`:'')+`<a href="#kit" class="bundler23">나만의 문구 세트<span>예산에 맞춰 담기 ↗</span></a><section id="goods"><div class="line"><h2>전체 상품</h2><span id="count" aria-live="polite"></span></div><div class="filters"><nav>${cats.map((n,i)=>`<button data-cat="${i}">${n}</button>`).join('')}</nav><div class="search"><input type="search" aria-label="상품 검색" placeholder="상품 검색"><select aria-label="정렬"><option>추천순</option><option>낮은 가격순</option><option>높은 가격순</option></select></div></div><div class="grid"></div></section>`
- const filter=()=>{let ids=goods.map((_,i)=>i).filter(i=>(!cat||goods[i][2]===cat)&&goods[i][0].includes(term.trim()));if(order)ids.sort((a,b)=>(goods[a][1]-goods[b][1])*(order===1?1:-1));q('.grid').innerHTML=cards(ids);q('#count').textContent=ids.length+'개 상품';main.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',cat===i))}
- main.querySelectorAll('button').forEach((x,i)=>x.onclick=()=>{cat=i;filter()});q('input').value=term;q('input').oninput=e=>{term=e.target.value;filter()};q('select').selectedIndex=order;q('select').onchange=e=>{order=e.target.selectedIndex;filter()};filter()
+ main.innerHTML=(home?`<section class="desk28">
+ <div class="copy28"><small>✳　DESK & DAY　/　문구 셀렉션</small><h1>책상 위에 <br>색을 더해요.</h1>
+ <a href="#kit">나만의 문구 세트 만들기　↗</a></div>
+ <div class="deck28" aria-live="polite"></div>
+ <div class="turn28"><button aria-label="이전 문구">←</button><span></span><button aria-label="다음 문구">→</button></div>
+ </section>`:'')+`<a href="#kit" class="bundler23">나만의 문구 세트<span>예산에 맞춰 담기 ↗</span></a><section id="goods"><div class="line"><h2>전체 상품</h2><span id="count" aria-live="polite"></span></div><div class="filters"><nav>${cats.map((n,i)=>`<button data-cat="${i}">${n}</button>`).join('')}</nav><div class="search"><input type="search" aria-label="상품 검색" placeholder="상품 검색"><select aria-label="정렬"><option>추천순</option><option>낮은 가격순</option><option>높은 가격순</option></select></div></div><div class="grid"></div></section>`
+ const filter=()=>{let ids=goods.map((_,i)=>i).filter(i=>(!cat||goods[i][2]===cat)&&goods[i][0].includes(term.trim()));if(order)ids.sort((a,b)=>(goods[a][1]-goods[b][1])*(order===1?1:-1));q('.grid').innerHTML=cards(ids);q('#count').textContent=ids.length+'개 상품';main.querySelectorAll('[data-cat]').forEach((x,i)=>x.setAttribute('aria-pressed',cat===i))}
+ main.querySelectorAll('[data-cat]').forEach((x,i)=>x.onclick=()=>{cat=i;filter()});q('input').value=term;q('input').oninput=e=>{term=e.target.value;filter()};q('select').selectedIndex=order;q('select').onchange=e=>{order=e.target.selectedIndex;filter()};filter()
+ if(home)deskDeck()
 }
 const qty=n=>`<div class="qty"><button aria-label="수량 줄이기">−</button><b>${n}</b><button aria-label="수량 늘리기">＋</button></div>`
 function pay(data){store27.open('Desk & Day',Object.entries(data).map(([i,n])=>({name:goods[i][0],price:goods[i][1],n})))}
@@ -30,3 +36,26 @@ function cart(){
 function render(){save();document.title='Desk & Day — 문구와 생활용품';let page=location.hash.slice(1);if(page==='kit')bundle23();else if(page==='bag')cart();else if(/^p[0-8]$/.test(page))deskDetail25(+page[1]);else{if(page==='list'){term='';cat=0}catalog(page!=='list')}scrollTo(0,0)}
 q('footer').insertAdjacentHTML('beforeend',store27.footer())
 window.onhashchange=render;render()
+
+function deskDeck(){
+ const deck=q('.deck28'), sequence=[0,7,6,1,2,3,4,5,8]
+ let focus=0
+ const draw=()=>{
+  deck.innerHTML=[-1,1,0].map(offset=>{
+   const k=sequence[(focus+offset+sequence.length)%sequence.length]
+   return `<a class="sheet28" data-pos="${offset}" data-sku="${k}" href="#p${k}"><small>NO. 0${k+1}　 /　 ${goods[k][3]}</small>${image(k)}<span>${goods[k][0]}<b>${won(goods[k][1])} ↗</b></span></a>`
+  }).join('')
+  q('.turn28 span').textContent='0'+(focus+1)+'　/　0'+sequence.length
+ }
+ const move=step=>{focus=(focus+step+sequence.length)%sequence.length;draw()}
+ q('.turn28').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>move(i?1:-1))
+ let start
+ deck.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+ deck.ontouchend=e=>{
+  if(!start)return
+  const end=e.changedTouches[0],dx=end.clientX-start.clientX
+  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(end.clientY-start.clientY)*1.6)move(dx>0?-1:1)
+  start=null
+ }
+ draw()
+}

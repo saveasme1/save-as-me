@@ -1,0 +1,26 @@
+.supper28{background:#471610;color:#fff1ce;display:grid;grid-template-columns:39% 61%;position:relative}
+.story28{padding:5vw 0 5vw 6vw;align-self:center}
+.story28 h1{font-size:clamp(42px,5.65vw,118px);line-height:1.09;letter-spacing:-.07em;margin:.41em 0 .57em;font-weight:840}
+.story28 em{font-style:normal;color:#ffb452}
+.supper28 .story28 a{background:#ffedc9;display:inline-flex;align-items:center;padding:0 22px;min-height:50px;border-radius:30px;color:#471610;font-weight:740;font-size:16px}
+.kitchen28{min-width:0;position:relative;background:#211711}
+.kitchen28 .watch12{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+.kitchen28 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rail28{display:grid;grid-template-columns:repeat(3,1fr);grid-column:1/-1;background:#f3dfbb;color:#471610}
+.rail28 a{display:flex;gap:2vw;align-items:center;border-right:1px solid #47161055;font-size:clamp(16px,1.65vw,32px);font-weight:780}
+.rail28 img{width:43%;height:clamp(115px,10vw,200px);object-fit:cover}
+.rail28 a:hover{background:#ffcb7e}
+@media(max-width:760px){
+ .supper28{grid-template-columns:100%}
+ .story28{padding:30px 6% 24px}
+ .story28 h1{font-size:clamp(38px,9.6vw,60px)}
+
+
+ .story28 h1 em{display:inline}
+ .supper28 .story28 a{min-height:44px;font-size:15px}
+ .kitchen28{aspect-ratio:1.4}
+ .rail28 a{flex-direction:column;padding-bottom:12px;font-size:14px;gap:10px}
+ .rail28 img{width:100%;height:23vw}
+}
+.kitchen28 .watch12 .bar12{position:absolute;z-index:1;left:0;right:0;bottom:0;background:linear-gradient(transparent,#160707cf);padding:12px 8px 3px}
+.kitchen28 .watch12 video{cursor:pointer}

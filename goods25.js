@@ -80,7 +80,7 @@ function deskDetail25(i){
  const example=photo()
  const together=[other, ...([0,6,8].includes(i)?[3,5]:[0,6,8])].filter((x,j,a)=>x!==i&&a.indexOf(x)===j).slice(0,3)
  document.title=name+' | Desk & Day'
- main.innerHTML=`<article class="pd25 dd25" style="--paper:${paper}">
+ main.innerHTML=`<article class="pd25 dd25" data-sku="${i}" data-word="${['DAILY','TRIO','POCKET','DOTS','TODAY','STEEL','GRID','POCKET','NIGHT'][i]}" style="--paper:${paper}">
  <a class="trail25" href="#list">← 전체 상품　 /　 ${cats[category]}</a>
  <div class="head25">${media25(slides)}
  <form><small class="brand25">DESK & DAY　 /　0${i+1}</small><h1>${name}</h1><strong class="price25">${won(price)}</strong>
@@ -99,6 +99,7 @@ function deskDetail25(i){
   bag[i]=(bag[i]||0)+n;save();location.hash='bag'
  })
  store27.more(i,false)
+ q('.frame25').dataset.word=q('.dd25').dataset.word
 }
 function popDetail25(i){
  const taste=['유자','라임','포도'],eng=['YUZU','LIME','GRAPE'],swatches=['#ffcc34','#bcf345','#c8adff']
@@ -111,7 +112,7 @@ function popDetail25(i){
  const drink=k=>tile25('fruit',k+3,['시트러스 음료 연출 사진','라임과 민트 음료 연출 사진','포도송이 사진'][k])
  const slides=[['제품 사진',pack(i)],['곁들이는 법',drink(i)]]
  document.title=can+' 330 mL | PLOP'
- main.innerHTML=`<article class="pd25 fizz25" style="--paper:${swatches[i]}">
+ main.innerHTML=`<article class="pd25 fizz25" data-word="${eng[i]}" style="--paper:${swatches[i]}">
  <a class="trail25" href="#list">← 모든 맛 보기</a>
  <div class="head25">${media25(slides,true)}
  <form><small class="brand25">PLOP　 /　 ${eng[i]} SODA　 ·　 330 mL</small><h1>${can}</h1>
@@ -139,5 +140,21 @@ function popDetail25(i){
    save();location.hash='bag'
  },i)
  store27.more(i,true)
+ q('.frame25').dataset.word=eng[i]
+ const sets=document.createElement('div')
+ sets.className='sets28'
+ sets.innerHTML=[6,12].map((n,j)=>`<button type="button" value="${n}"><b>${n}캔</b> · ${(n*.33).toFixed(2)} L<span>${money(unit*(j+1))}</span></button>`).join('')
+ q('.pack25').after(sets)
+ const sync=()=>{
+  for(const button of sets.children)button.setAttribute('aria-pressed',button.value===option.value)
+ }
+ sets.onclick=e=>{
+  const button=e.target.closest('button')
+  if(!button)return
+  option.value=button.value
+  option.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ option.addEventListener('input',sync)
+ sync()
  q('.num25 label').textContent='세트 수'
 }

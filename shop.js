@@ -299,18 +299,18 @@ function stories11(){
  }
  const arrows='<button aria-label="이전" data-move="-1">←</button><button aria-label="다음" data-move="1">→</button>'
  if(soda){
-  fill(area,'<section class="pop11"><div class="popTop"><span>FRUIT SODA　 /　 330 mL</span><button id="game11">▶　30초 게임</button></div><div class="taste11"><h1></h1><div class="skew11"></div></div><div class="popBase"><div>'+buttonList((n,i)=>['유자','라임','포도'][i])+'</div><div><b></b><p></p></div><a></a></div></section>')
+  fill(area,'<section class="pop11"><div class="popTop"><span>FRUIT SODA　 /　 330 mL</span><button id="game11">▶　30초 게임</button></div><div class="taste11"><div class="type28"><span>POP IT OPEN.</span><h1></h1></div><div class="skew11"></div></div><div class="popBase"><div>'+buttonList((n,i)=>['유자','라임','포도'][i])+'</div><div><b></b><p></p></div><a></a></div></section>')
   const root=find('.pop11')
   find('.skew11').append(spin);spin.hidden=false
   let chosen=0
   function ready(){if(!root.isConnected)return;if(window.flavor)window.flavor(chosen);else find('.skew11').innerHTML=still(chosen)}
   if(!script){script=document.createElement('script');script.src=compact13?'touchspin13.js':'soda.js';script.onload=ready;script.onerror=ready;document.body.append(script)}else if(!window.flavor)ready()
   pick('.pop11',3,i=>{
-   chosen=i;root.style.setProperty('--p',['#ffac32','#b5ee4a','#c2b3ff'][i])
+   root.dataset.flavour=i;chosen=i;root.style.setProperty('--p',['#ffac32','#b5ee4a','#c2b3ff'][i])
    find('.taste11 h1').textContent=['YUZU','LIME','GRAPE'][i]
    find('.popBase b').textContent=items[i]
    find('.popBase p').textContent=['쌉싸름한 유자 껍질과 톡 쏘는 탄산.','갓 자른 라임처럼 산뜻한 첫 모금.','얼음 대신 얼린 포도 몇 알을 띄워 보세요.'][i]
-   find('.popBase a').href='#p'+i;find('.popBase a').textContent='6캔　'+money(prices[i])+'　↗'
+   find('.popBase a').href='#p'+i;find('.popBase a').textContent='6캔 보기　'+money(prices[i])+'　↗'
    if(window.flavor)window.flavor(i)
    else if(find('.skew11 .pic'))ready()
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)find('.skew11').animate([{transform:'rotate(-21deg) translateY(-6%)'},{transform:'rotate(16deg)'}],{duration:680,easing:'cubic-bezier(.2,.8,.2,1)'})
@@ -350,13 +350,13 @@ function stories11(){
   find('.cinTitle a').textContent='냉동 피자 주문하기　↗';find('.cinTitle a').href='#p0'
   root.insertAdjacentHTML('afterend',heritage20())
  }else if(key==='dam'){
-  fill(area,'<section class="soba11"><div class="silk11"><small>메밀국수 전문점</small><h1>담소바</h1><div>'+buttonList((x,i)=>['판메밀','새우튀김','오리 온소바'][i],3)+'</div></div><div class="bowl11"></div><div class="menu11"><small></small><h2></h2><p></p><a></a></div></section>')
+  fill(area,'<section class="soba11"><div class="silk11"><small>메밀국수와 곁들임</small><h2>오늘의 추천</h2><div>'+buttonList((x,i)=>['판메밀','새우튀김','오리 온소바'][i],3)+'</div></div><div class="bowl11"></div><div class="menu11"><small></small><h2></h2><p></p><a></a></div></section>')
   pick('.soba11',3,i=>{
    find('.bowl11').innerHTML=still(i);find('.menu11 small').textContent='0'+(i+1)+'　/　메밀 차림'
    find('.menu11 h2').textContent=items[i];find('.menu11 p').textContent=notes[i]
    const a=find('.menu11 a');a.textContent=money(prices[i])+'　자세히 보기 →';a.href='#p'+i
   })
-  find('.ink7 h1').textContent='차림표';find('.ink7 p').textContent='메밀국수와 곁들임'
+  find('.noren').after(find('.soba11'))
  }else if(key==='miel'){
   fill(area,'<section class="morning11"><div class="bread11"></div><div class="cream11"><small>BOULANGERIE　 /　 CAFÉ</small><h1>Miel<br>Matin</h1><p></p><a></a><div class="choice11">'+buttonList(x=>x,3)+'</div><button id="platter11">빵과 커피 함께 고르기　↓</button></div></section>')
   pick('.morning11',3,i=>{
