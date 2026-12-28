@@ -5,7 +5,7 @@ function checkoutShop20(rows,clear=false){
  checkout20(brand,rows.map(r=>({name:items[r.i]+(r.label&&r.label!=='기본'?' · '+r.label:''),price:r.unit,n:r.n})),methods,()=>{if(clear){bag=[];save()}location.hash='list'})
 }
 function heritage20(){
- return `<section class="heritage20"><div><small>FORNO SERA　/　SEOUL · YEONHUI</small><h2>집에서도 가장자리부터<br>뜯어 먹을 수 있도록.</h2><p>2019년 서울 연희동 골목. 저녁이 되면 작은 화덕 앞에 반죽 여섯 덩이가 나란히 놓였습니다. 첫 메뉴는 토마토와 생모차렐라, 바질만 얹은 마르게리타. 반죽을 낮은 온도에서 천천히 숙성해 겉은 바삭하고 속은 쫄깃한 테두리를 만들었습니다.</p></div><div>${photo(7,'화덕이 있는 주방')}</div><div>${photo(1,'마르게리타 피자')}</div><div><small>FROM OVEN TO HOME　 /　 2023</small><h2>“한 판 더,<br>내일 먹어도 될까요?”</h2><p>단골의 한마디에 다음 날도 맛있는 피자를 고민했습니다. 소스를 얇게 펴고 화덕에 초벌한 도우를 재빨리 얼렸습니다. 이제 먹고 싶은 날, 집에서 마지막 한 번만 구워 주세요.</p><a href="#p0">냉동 피자 고르기　↗</a></div><small>세이브애즈가 기획한 브랜드 스토리입니다. 실제 영업 매장은 없습니다.</small></section>`
+ return `<section class="heritage20"><div><small>FORNO SERA　/　BRAND STORY</small><h2>집에서도 가장자리부터<br>뜯어 먹을 수 있도록.</h2><p>2019년 서울 연희동 골목. 저녁이 되면 작은 화덕 앞에 반죽 여섯 덩이가 나란히 놓였습니다. 첫 메뉴는 토마토와 생모차렐라, 바질만 얹은 마르게리타. 반죽을 낮은 온도에서 천천히 숙성해 겉은 바삭하고 속은 쫄깃한 테두리를 만들었습니다.</p></div><div>${photo(7,'화덕이 있는 주방')}</div><div>${photo(1,'마르게리타 피자')}</div><div><small>FROM OVEN TO HOME　 /　 2023</small><h2>“한 판 더,<br>내일 먹어도 될까요?”</h2><p>단골의 한마디에 다음 날도 맛있는 피자를 고민했습니다. 소스를 얇게 펴고 화덕에 초벌한 도우를 재빨리 얼렸습니다. 이제 먹고 싶은 날, 집에서 마지막 한 번만 구워 주세요.</p><a href="#p0">냉동 피자 고르기　↗</a></div></section>`
 }
 function enhance20(i){
  const frm=q('.detail form')
