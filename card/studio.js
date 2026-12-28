@@ -1,7 +1,7 @@
 (async()=>{
 'use strict'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],status=$('#pcStatus')
-const get=async key=>{const r=await fetch('card/'+key+'.json');if(!r.ok)throw Error(key);return r.json()}
+const get=async key=>{const r=await fetch('card/'+key+'.json'+(key==='variants'?'?v=18':''));if(!r.ok)throw Error(key);return r.json()}
 try{
  const [variants,conf,template,fonts,art]=await Promise.all(['variants','config','template','fonts','art'].map(get))
  const image=template.templates[0].print_location
@@ -60,7 +60,10 @@ try{
   if(!saved)return
   const a=document.createElement('a')
   a.download='포토카드-양면도안.json'
-  a.href=URL.createObjectURL(new Blob([saved.design_data],{type:'application/json'}))
+  const design=JSON.parse(saved.design_data)
+  const ordered=variants.find(v=>v.code===saved.code)
+  if(ordered)design.card_order={...ordered}
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(design)],{type:'application/json'}))
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
  }
  $('#erase').onclick=async()=>{
@@ -139,7 +142,7 @@ try{
  }
  const observer=new MutationObserver(ready)
  observer.observe($('.infoArea'),{subtree:true,childList:true})
- await script('card/editor.js');ready()
+ await script('card/editor.js?v=18');ready()
  setTimeout(()=>{if(!started)status.textContent='편집기 연결을 확인하지 못했습니다. 새로고침해 주세요.'},5000)
 }catch(e){status.textContent='편집기 자료를 불러오지 못했습니다. 새로고침해 주세요.';console.error(e)}
 })()
