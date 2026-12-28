@@ -81,7 +81,10 @@ function cart(review){
  if(bag.length){
  const link=main.querySelector('#print,a[href="#review"]')
  link.insertAdjacentHTML('beforebegin','<button class="cta goCart20">주문하기 →</button> '+(key==='forno'&&bag.some(r=>r.i>=3)?'<p>피자 이외의 메뉴를 담으면 매장 수령만 가능합니다.</p>':''))
- q('.goCart20').onclick=()=>checkoutShop20(bag,true)
+ if(soda){
+  q('.goCart20').textContent='장바구니 상품 문의 →'
+  q('.goCart20').onclick=()=>store27.open(brand,bag.map(r=>({name:items[r.i]+' · '+r.label,price:r.unit,n:r.n})))
+ }else q('.goCart20').onclick=()=>checkoutShop20(bag,true)
  }
 }
 let people=2
@@ -98,7 +101,7 @@ function render(){dispose7();if(soda)document.title='PLOP — 과일 스파클�
  function filter(){let count=0;main.querySelectorAll('.item').forEach((a,j)=>{const g=q('#group')?.selectedIndex,s=q('#sort').selectedIndex;a.hidden=!!((g&&g!==(j<3?1:2))||!a.textContent.includes(q('#find').value.trim()));a.style.order=s?prices[j]*(s===1?1:-1):j;if(!a.hidden)count++});q('#empty').hidden=!!count}
  main.querySelectorAll('input,select').forEach(a=>a.oninput=filter)
  }else {scene7();stories11()}
- q('footer').innerHTML='<small>세이브애즈 자체 기획·제작</small><a href="#home">'+brand+' ↑</a><a href="#about">'+(food?info:'배송·이용 안내')+'</a><a href="work.html#stores">SAVE AS　↗</a>'
+ q('footer').innerHTML=soda?'<a href="#home">PLOP ↑</a><a href="#list">전체 상품</a><a href="#bag">장바구니</a>'+store27.footer():'<a href="#home">'+brand+' ↑</a><a href="#about">'+(food?info:'배송·이용 안내')+'</a><a href="work.html#stores">SAVE AS　↗</a>'
  wireVideos12(main);window.scrollTo(0,0)
 }
 let dispose7=()=>{}
@@ -343,7 +346,7 @@ function stories11(){
   find('.cinTitle').innerHTML='<small>CUCINA A LEGNA　 /　 SEOUL</small><h1>Forno<br><i>Sera</i></h1><p>장작불에 구운 피자와 생면 파스타</p><a href="#list">저녁 메뉴 보기　↗</a>'
   root.insertAdjacentHTML('beforeend','<div class="dinner11"><span>오늘 저녁엔</span>'+buttonList(x=>x,3)+'<a></a></div><div class="plate11"></div>')
   pick('.oven11',3,i=>{const a=find('.dinner11 a');a.href='#p'+i;a.textContent=money(prices[i])+'　↗';find('.plate11').innerHTML=still(i)})
-  find('.cinTitle p').textContent='연희동 화덕에서 집으로, 마지막 한 번은 우리 집 오븐에서.'
+  find('.cinTitle p').textContent='화덕에서 집으로, 마지막 한 번은 우리 집 오븐에서.'
   find('.cinTitle a').textContent='냉동 피자 주문하기　↗';find('.cinTitle a').href='#p0'
   root.insertAdjacentHTML('afterend',heritage20())
  }else if(key==='dam'){

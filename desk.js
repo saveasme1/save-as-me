@@ -20,12 +20,13 @@ function catalog(home){
  main.querySelectorAll('button').forEach((x,i)=>x.onclick=()=>{cat=i;filter()});q('input').value=term;q('input').oninput=e=>{term=e.target.value;filter()};q('select').selectedIndex=order;q('select').onchange=e=>{order=e.target.selectedIndex;filter()};filter()
 }
 const qty=n=>`<div class="qty"><button aria-label="수량 줄이기">−</button><b>${n}</b><button aria-label="수량 늘리기">＋</button></div>`
-function pay(data,empty){let sum=0;const rows=Object.entries(data).map(([i,n])=>{const [name,price]=goods[i];sum+=price*n;return {name,price,n}});checkout20('Desk & Day',rows,[[ '택배 배송',sum>=50000?0:3200]],()=>{if(empty)bag={};save();location.hash='list'})}
+function pay(data){store27.open('Desk & Day',Object.entries(data).map(([i,n])=>({name:goods[i][0],price:goods[i][1],n})))}
 function cart(){
  const entries=Object.entries(bag),total=entries.reduce((a,[i,n])=>a+goods[i][1]*n,0),fee=total>=50000?0:3200
- main.innerHTML=`<section class="basket"><h2>장바구니</h2>${entries.length?entries.map(([i,n])=>`<div class="row"><a href="#p${i}">${image(i)}</a><a href="#p${i}">${goods[i][0]}<b>${won(goods[i][1]*n)}</b></a>${qty(n)}<button>삭제</button></div>`).join('')+`<p>상품 금액　${won(total)}　 +　배송비　${won(fee)}</p><button class="go">${won(total+fee)} 주문하기</button>`:'<p>장바구니가 비어 있어요.</p>'}<p><a href="#list">← 쇼핑 계속하기</a></p></section>`
+ main.innerHTML=`<section class="basket"><h2>장바구니</h2>${entries.length?entries.map(([i,n])=>`<div class="row"><a href="#p${i}">${image(i)}</a><a href="#p${i}">${goods[i][0]}<b>${won(goods[i][1]*n)}</b></a>${qty(n)}<button>삭제</button></div>`).join('')+`<p>상품 금액　${won(total)}　 +　배송비　${won(fee)}</p><button class="go">${won(total+fee)} 구매 문의</button>`:'<p>장바구니가 비어 있어요.</p>'}<p><a href="#list">← 쇼핑 계속하기</a></p></section>`
  main.querySelectorAll('.row').forEach((row,j)=>row.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{const [i,n]=entries[j];if(k===2)delete bag[i];else bag[i]=Math.max(1,Math.min(99,n+(k?1:-1)));save();cart()}))
  if(q('.go'))q('.go').onclick=()=>pay(bag,true)
 }
 function render(){save();document.title='Desk & Day — 문구와 생활용품';let page=location.hash.slice(1);if(page==='kit')bundle23();else if(page==='bag')cart();else if(/^p[0-8]$/.test(page))deskDetail25(+page[1]);else{if(page==='list'){term='';cat=0}catalog(page!=='list')}scrollTo(0,0)}
+q('footer').insertAdjacentHTML('beforeend',store27.footer())
 window.onhashchange=render;render()

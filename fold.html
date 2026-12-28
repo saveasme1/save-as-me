@@ -7,7 +7,7 @@
 <form><small>PROJECT PLANNER</small><h2>상자 제작비 계산</h2><label>색지<select id="color"><option>포레스트</option><option>코발트</option><option>버밀리언</option></select></label><fieldset><legend>상자 안쪽 치수 (mm)</legend><label>가로<input required min="50" max="500" type="number" value="210"></label><label>세로<input required min="40" max="400" type="number" value="150"></label><label>높이<input required min="20" max="180" type="number" value="65"></label></fieldset>
 <label>인쇄 방식<select id="finish"><option>로고 1도 인쇄</option><option>은박 가공</option><option>형압 가공</option></select></label>
 <label style="margin-top:14px">제작 수량<select id="amount"><option>100</option><option>300</option><option>500</option><option>1000</option></select></label>
-<output aria-live="polite"></output><p id="formula"></p><p>입력한 사양을 기준으로 계산한 예상 금액입니다. 부가세, 운송비, 내부 완충재는 별도입니다. 이미지는 색상 예시입니다.</p><button>제작 사양서 저장 ↓</button></form></section></main><footer><b>FOLD / 03　　© SAVE AS</b><p>세이브애즈 자체 기획 · 패키징 기업 웹사이트</p><a href="work.html#stores">제작 사례로 돌아가기 ↗</a></footer>
+<output aria-live="polite"></output><p id="formula"></p><p>입력한 사양을 기준으로 계산한 예상 금액입니다. 부가세, 운송비, 내부 완충재는 별도입니다. 이미지는 색상 예시입니다.</p><button>제작 사양서 저장 ↓</button></form></section></main><footer><b>FOLD / 03　　© SAVE AS</b><p>패키지 규격과 제작 견적 문의</p><a href="work.html#stores">제작 사례로 돌아가기 ↗</a></footer>
 <script>
 const q=s=>document.querySelector(s),form=q('form'),cash=x=>x.toLocaleString('ko-KR')+'원'
 let memo=''
