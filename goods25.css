@@ -10,9 +10,6 @@ body .pd25 small,.pd25 .trail25{display:block;font-size:14px;font-weight:600;lin
 .pd25 .head25{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:start}
 .pd25 .media25{position:sticky;top:24px;min-width:0}
 .pd25 .frame25,.pd25 .crop25{position:relative;display:block;aspect-ratio:1;width:100%;overflow:hidden}
-.crop25:before{content:"";position:absolute;inset:-1.4%;background-image:var(--sheet);background-size:300% 200%;background-position:var(--x) var(--y);background-repeat:no-repeat}
-.desk25{--sheet:url(assets/editorial25/desk.webp)}.desk25:before{background-size:300% 300%}
-.macro25{--sheet:url(assets/editorial25/macro.webp)}.fruit25{--sheet:url(assets/editorial25/fruit.webp)}
 .pd25 .frame25{background:var(--paper);border-radius:18px}
 .pd25 .frame25 img{height:100%;width:100%;object-fit:contain;display:block}
 .pd25 .thumbs25,.pd25 .choices25{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:12px 0 0}
@@ -102,6 +99,17 @@ body .meter25 p{font-size:15px}
 }
 
 .pic>.crop25{position:absolute;display:block;inset:0;overflow:hidden}
-.grape25:before{background:url(assets/editorial25/grape.webp) center/cover}
+
 @media(max-width:800px){.pd25 .frame25{max-width: min(100%,45svh);min-width: min(100%,290px)}}
 @media(min-width:801px){.pd25 .frame25{max-width:min(100%,66vh);margin-inline:auto}}
+
+.crop25>img,.pd25 .frame25 .crop25>img{height:100%!important;width:100%!important;object-fit:cover;display:block}
+.still26 img{filter:saturate(.92) contrast(1.05) brightness(1.04)}
+.enlarged26 img{transform:scale(1.72);transform-origin:var(--aim)}
+.pd25 .still26:after{content:'연출 참고';position:absolute;left:12px;bottom:12px;display:block;font-size:12px;line-height:1.3;font-weight:600;color:#fff;background:#161616b8;padding:6px 10px;border-radius:25px}
+.paper26{display:block;width:100%;aspect-ratio:1.28;background-color:#fffcf2;border:1px solid #d3cbbc;border-left:8px solid #617ee4;border-radius:4px 10px 10px 4px;box-shadow:0 3px 0 #e5e2d9}
+.pattern26-6{border-left-color:#f3db69;background-image:linear-gradient(#8298b04a 1px,transparent 1px),linear-gradient(90deg,#8298b04a 1px,transparent 1px);background-size:8% 10.24%}
+.pattern26-8{border-left-color:#182756;background-image:linear-gradient(#7091af66 1px,transparent 1px);background-size:100% 13%}
+.pd25 .papers25 [aria-current] .paper26{outline:2px solid #1647cf;outline-offset:3px}
+.pd25 .papers25 p{font-size:15px;margin-bottom:20px}
+.pd25 .guide25>a img{width:100%;display:block;height:auto}

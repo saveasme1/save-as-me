@@ -1,0 +1,12 @@
+.can26-0{--pack:url(assets/lite/can0.webp);--tone:#ffba1c;--tilt:-9deg}
+.can26-1{--pack:url(assets/lite/can1.webp);--tone:#c5e83a;--tilt:10deg}
+.can26-2{--pack:url(assets/lite/can2.webp);--tone:#8b52cb;--tilt:-7deg}
+.scMedia14 .newProduct25{display:block;position:absolute;inset:0;overflow:hidden}
+.scMedia14 .newProduct25>img{width:100%;height:100%;inset:0;display:block;object-fit:cover;position:absolute}
+.can26{isolation:isolate;background:var(--tone)}
+.can26>img{filter:saturate(1.14) contrast(1.12) brightness(.86)}
+.can26:after{position:absolute;content:'';inset:0;background:radial-gradient(ellipse at center,#fff9 1%,transparent 68%),linear-gradient(33deg,var(--tone),transparent 44%);opacity:.73;z-index:1}
+.can26 .pack26{display:block;position:absolute;height:97%;aspect-ratio:1;top:50%;left:50%;background:var(--pack) 0 0/600% 500% no-repeat;z-index:2;transform:translate(-50%,-50%) rotate(var(--tilt));filter:drop-shadow(6px 14px 10px #30181059);transition:transform .45s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.can26:hover .pack26{transform:translate(-50%,-50%) rotate(0) scale(1.05)}}
+.kkachi .meal25 .stew25>img,.primePic15.stew{filter:contrast(1.05) saturate(.91) brightness(1.02);object-position:50% 60%}
+@media(max-width:780px){.kkachi .meal25 .stew25>img{aspect-ratio:1.08;height:auto;object-position:50% 20%}}

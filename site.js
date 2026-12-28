@@ -103,12 +103,12 @@ if(q('#pathButtons')){
 }
 
 function cell8(n){return '<span class="cell8" aria-hidden="true" style="background-position:'+n%3*50+'% '+Math.floor(n/3)*50+'%"></span>'}
-function path8(i){if(i===0)return '<img class="shot8" src="assets/portfolio/stew.webp" alt="화곡동 식당의 김치찌개">';return '<img class="shot8" src="assets/lite/'+['','37663437','6633607','warehouse8'][i]+'.webp" alt="'+['','브랜드 색상 검토','온라인 구매 과정','물류센터 재고 선반'][i]+'">'}
+function path8(i){if(i===0)return '<img class="shot8" src="assets/photos26/store.webp" alt="화곡동 식당의 김치찌개">';return '<img class="shot8" src="assets/lite/'+['','37663437','6633607','warehouse8'][i]+'.webp" alt="'+['','브랜드 색상 검토','온라인 구매 과정','물류센터 재고 선반'][i]+'">'}
 function extra8(){return ''}
 if(q('.phaseGrid')){
  let i='abcd'.indexOf(location.pathname.split('stage-')[1][0]),frame=q('.phaseGrid img')
  const scenes=[
- [['portfolio/stew','매장에서 팔던 김치찌개'],['pouch','택배용 찌개 포장'],['lite/5','까치산 매장']],
+ [['photos26/store','매장에서 팔던 김치찌개'],['pouch','택배용 찌개 포장'],['lite/5','까치산 매장']],
  [['day/works','포장 제작 비용'],['day/day','문구 상품 구성'],['lite/soda','대표 상품 이미지']],
  [['lite/asbuild','꽃 선택과 주문'],['lite/pod-design','주문 제작 편집기'],['lite/pod-phone','휴대폰 주문 화면']],
  [['lite/warehouse8','물류센터'],['lite/pod-orders','주문 목록'],['lite/pod-admin','관리 화면']]

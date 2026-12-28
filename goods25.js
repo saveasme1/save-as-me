@@ -1,8 +1,12 @@
 // Shared interaction for the two portfolio shops. Pricing comes from their catalogs.
 function tile25(sheet,i,label){
- if(sheet==='fruit'&&i===2)sheet='grape'
- const top=sheet==='desk'?Math.floor(i/3)*50:Math.floor(i/3)*100
- return `<span role="img" aria-label="${label}" class="crop25 ${sheet}25" style="--x:${(i%3)*50}%;--y:${top}%"></span>`
+ const fruit=sheet==='fruit'
+ const id=(fruit?['16_0','5_3','17_3','16_1','6_1','2_0']:['14_4','10_2','0_0','10_1','0_2','14_0','11_1','9_2','12_1'])[i]
+ const can=fruit&&i<3
+ return `<span class="crop25 ${can?'can26 can26-'+i:'still26'}" role="img" aria-label="${label}"><img src="assets/photos26/${id}.webp" alt="" decoding="async" loading="lazy" width="1000" height="1000">${can?'<span class="pack26"></span>':''}</span>`
+}
+function close26(k){
+ return `<span class="crop25 enlarged26" style="--aim:${['51% 45%','53% 29%','24% 62%','65% 60%','29% 73%','64% 58%','21% 37%','68% 72%','50% 43%'][k]}">${image(k)}</span>`
 }
 function media25(slides,spinView=false){
  return `<div class="media25"><div class="frame25">${slides[0][1]}</div><div class="thumbs25">${slides.map(([label],j)=>`<button type="button" data-slide="${j}" aria-pressed="${j===0}">${label}</button>`).join('')}${spinView?'<button type="button" id="second">360° 회전</button>':''}</div></div>`
@@ -68,14 +72,12 @@ function deskDetail25(i){
  ['책상 위를 두 칸으로 나눠 보세요','자주 쓰는 펜 한 자루는 앞쪽에, 잃어버리기 쉬운 이어폰과 작은 클립은 넓은 칸에 담아 보세요. 밝은 코랄색 위에 작은 물건도 눈에 띕니다.','200 × 130 mm','코랄 · 2칸 · 1개','키보드 옆에 둘 때는 가로 20cm, 세로 13cm 정도의 공간이 필요합니다.',null,'#ffdfd4'],
  ['하루를 한 줄씩 적는 노트','매일 쓰지 않아도 괜찮아요. 날짜가 인쇄되어 있지 않아 지난번에 쓴 글 바로 아래부터 이어 쓸 수 있습니다.','148 × 210 mm','줄지 96쪽 · 1권','줄에 맞춰 긴 글을 쓰기 좋아요. 한 쪽에 하루씩 적는다면 모두 96일을 기록할 수 있습니다.',5,'#dae0ef']]
  const [title,lead,size,unit,tip,macro,paper]=pages[i]
- const photo=()=>tile25('desk',i,name+' 사용 예시'),close=()=>tile25('macro',macro,name+' 세부 모습')
- const slides=[['제품 전체',image(i)]]
- if(![3,5].includes(i))slides.push(['사용 모습',photo()])
- if(macro!=null)slides.push(['가까이 보기',close()])
- if(i!==4)slides.unshift(slides.splice(1,1)[0])
+ const scene=['스케치북을 펼쳐 놓은 책상','여러 가지 색의 필기구','펜을 분류해 둔 책상','종이와 클립의 색 조합','할 일 목록을 적은 책상','도면과 제도 도구','달력과 모눈 종이','필통과 노트가 놓인 책상','가로줄을 따라 기록하는 모습'][i]
+ const photo=()=>tile25('desk',i,scene+' · 연출 참고')
+ const slides=[['제품 전체',image(i)],['확대 보기',close26(i)],['활용 참고',photo()]]
  const stack=[0,6,8].includes(i)?[0,6,8]:[2,7].includes(i)?[2,7]:[]
  const color=['코발트 · 무지','','포레스트','','','','레몬 · 모눈','코랄','미드나이트 · 줄지']
- const example=macro!=null?close():photo()
+ const example=photo()
  const together=[other, ...([0,6,8].includes(i)?[3,5]:[0,6,8])].filter((x,j,a)=>x!==i&&a.indexOf(x)===j).slice(0,3)
  document.title=name+' | Desk & Day'
  main.innerHTML=`<article class="pd25 dd25" style="--paper:${paper}">
@@ -86,9 +88,9 @@ function deskDetail25(i){
  ${stack.length?`<div class="choices25">${stack.map(k=>`<a href="#p${k}" ${k===i?'aria-current="page"':''}>${color[k]}</a>`).join('')}</div>`:''}
  ${order25()}</form></div>
  <section class="note25"><div><small>DESK NOTES　/　0${i+1}</small><h2>${title}</h2><p>${lead}</p></div>${example}</section>
- <section class="guide25"><div><small>SIZE & DETAILS</small><h2>크기와 구성</h2><dl><dt>상품명</dt><dd>${name}</dd><dt>규격</dt><dd>${size}</dd><dt>구성</dt><dd>${unit}</dd></dl><p>${tip}</p><small>사진 속 연출 소품은 포함되지 않습니다.</small></div>
- ${[0,6,8].includes(i)||i===1?photo():[2,7].includes(i)?`<a href="#p${i===2?7:2}">${tile25('desk',i===2?7:2,'다른 색상')}<b>${i===2?'코랄':'포레스트'} 색상 보기 ↗</b></a>`:`<div class="measured25">${image(i)}<b>↔　${size}</b></div>`}</section>
- ${stack.length===3?`<section class="papers25"><small>CHOOSE YOUR PAPER</small><h2>같은 A5, 다른 속지</h2><div>${stack.map(k=>`<a href="#p${k}" ${k===i?'aria-current="page"':''}>${tile25('macro',pages[k][5],color[k])}<b>${color[k]}</b><span>${goods[k][3].split('· ')[1]} · ${won(goods[k][1])}</span></a>`).join('')}</div></section>`:''}
+ <section class="guide25"><div><small>SIZE & DETAILS</small><h2>크기와 구성</h2><dl><dt>상품명</dt><dd>${name}</dd><dt>규격</dt><dd>${size}</dd><dt>구성</dt><dd>${unit}</dd></dl><p>${tip}</p><small>활용 사진은 연출 참고용입니다. 실제 구성은 위 목록을 확인해 주세요.</small></div>
+ ${[0,6,8].includes(i)||i===1?close26(i):[2,7].includes(i)?`<a href="#p${i===2?7:2}">${image(i===2?7:2)}<b>${i===2?'코랄':'포레스트'} 색상 보기 ↗</b></a>`:`<div class="measured25">${image(i)}<b>↔　${size}</b></div>`}</section>
+ ${stack.length===3?`<section class="papers25"><small>CHOOSE YOUR PAPER</small><h2>같은 A5, 다른 속지</h2><p>무지·모눈·줄지의 차이를 보여 주는 예시입니다.</p><div>${stack.map(k=>`<a href="#p${k}" ${k===i?'aria-current="page"':''}>${`<span class="paper26 pattern26-${k}" aria-label="속지 배열 예시"></span>`}<b>${color[k]}</b><span>${goods[k][3].split('· ')[1]} · ${won(goods[k][1])}</span></a>`).join('')}</div></section>`:''}
  <div class="kit25"><b>같이 쓰기 좋은 문구</b><a href="#kit">예산에 맞춰 세트 만들기 ↗</a></div><section class="grid related25">${cards(together)}</section>
  <button class="up25" hidden>수량 선택하기 ↑</button></article>`
  bind25(slides,n=>[n*price,'상품 금액 · '+n+'개'],(n,buy)=>{
@@ -105,8 +107,8 @@ function popDetail25(i){
  ['달콤한 한 잔이 생각날 때','잘 익은 포도를 떠올리게 하는 단맛이 먼저 느껴져요. 신맛은 세 가지 중 가장 부드럽습니다.','치즈와 크래커 한 접시','포도 몇 알을 미리 얼려 얼음 대신 넣어 보세요. 얼음이 녹아 맛이 묽어질 걱정 없이 천천히 마시기 좋습니다.','부드러운 단맛',[2,5,1]]]
  const [title,lead,dish,pour]=facts[i],unit=prices[i],can=items[i]
  const pack=k=>tile25('fruit',k,items[k]+' 330 mL')
- const drink=k=>tile25('fruit',k+3,items[k]+' 음용 예시')
- const slides=[['제품 사진',pack(i)],['잔에 따른 모습',drink(i)]]
+ const drink=k=>tile25('fruit',k+3,['시트러스 음료 연출 사진','라임과 민트 음료 연출 사진','포도송이 사진'][k])
+ const slides=[['제품 사진',pack(i)],['곁들이는 법',drink(i)]]
  document.title=can+' 330 mL | PLOP'
  main.innerHTML=`<article class="pd25 fizz25" style="--paper:${swatches[i]}">
  <a class="trail25" href="#list">← 모든 맛 보기</a>
@@ -119,7 +121,7 @@ function popDetail25(i){
  ${order25()}</form></div>
  <section class="flavor25"><div><small>FLAVOUR　 /　0${i+1}</small><div class="name25">${eng[i]}.</div><h2>${title}</h2></div>
  <div class="meter25">${facts[i][5].map((a,k)=>`<div><b>${['산미','단맛','쌉쌀함'][k]}</b><span aria-label="5점 중 ${a}점">${[1,2,3,4,5].map(z=>`<i class="${z<=a?'on25':''}"></i>`).join('')}</span></div>`).join('')}<p>세 가지 맛을 비교하기 위한 5단계 표시입니다. 당류 함량과는 다릅니다.</p></div></section>
- <section class="pour25">${drink(i)}<div><small>PAIRING　 /　 ${eng[i]}</small><h2>${dish}</h2><p>${pour}</p><small>음료만 배송되며 사진 속 음식과 과일은 연출용입니다.</small></div></section>
+ <section class="pour25">${drink(i)}<div><small>PAIRING　 /　 ${eng[i]}</small><h2>${dish}</h2><p>${pour}</p><small>사진은 곁들임 예시입니다. 선택한 맛의 캔 음료만 배송됩니다.</small></div></section>
  <section class="flights25"><h2>내 취향에 맞는 한 캔</h2><div>${taste.map((v,k)=>`<a href="#p${k}" ${k===i?'aria-current="page"':''}>${pack(k)}<b>${v} · ${facts[k][4]}</b><span>6캔 ${money(prices[k])}</span></a>`).join('')}</div></section>
  <button class="up25" hidden>구성 선택하기 ↑</button></article>`
  const option=q('#option'),price=()=>unit*Number(option.value)/6
