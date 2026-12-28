@@ -1,7 +1,7 @@
 const compact13=matchMedia('(max-width:1000px),(pointer:coarse)').matches||navigator.connection?.saveData,mediaPath13=compact13?'assets/lite/':'assets/'
 const [key,brand,title,line,tag,story,items,prices,notes,info]=catalog
 const food=items.length===6,press=key==='press',soda=key==='soda',q=s=>document.querySelector(s),main=q('main'),spin=q('#spin'),money=v=>v.toLocaleString('ko-KR')+'원',esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-const menu=food?'메뉴':'컬렉션',bagName=food?'내 식탁':'장바구니',storage='saveas6-'+key
+const menu=food?'메뉴':'컬렉션',bagName=key==='forno'?'장바구니':food?'내 식탁':'장바구니',storage='saveas6-'+key
 let bag=[],script
 try{bag=JSON.parse(localStorage.getItem(storage)||'[]')}catch{}
 function photo(i,alt){
@@ -16,8 +16,8 @@ function grid(start=0,count=items.length,exclude=-1){return '<div class="grid">'
 function intro(){return '<section class="feature">'+photo(0,brand)+'<div class="copy"><small>'+tag+'</small><h1>'+title+'</h1><p>'+line+'</p><a class="cta" href="#list">'+menu+' 둘러보기　↗</a></div></section>'}
 function editorial(){return '<section class="feature story">'+photo(food?7:2,'브랜드 이야기')+'<div class="copy"><small>OUR STORY</small><h2>'+line+'</h2><p>'+story+'</p><a href="#about">더 알아보기　→</a></div></section>'}
 function list(home=false){return '<section class="wrap"><div class="row"><h2>'+(home?(food?'오늘의 추천':'Collection'):'전체 '+menu)+'</h2>'+(home?'<a href="#list">전체 보기　↗</a>':'')+'</div>'+(!home?'<div class="filters"><input id="find" placeholder="'+menu+' 검색" aria-label="검색">'+(food?'<select id="group" aria-label="분류"><option>전체</option>'+categories[key].map(v=>'<option>'+v+'</option>').join('')+'</select>':'')+'<select id="sort" aria-label="정렬"><option>추천순</option><option>낮은 가격순</option><option>높은 가격순</option></select></div>':'')+grid(0,home?3:items.length)+'<p hidden id="empty">일치하는 항목이 없습니다.</p></section>'}
-function about(){return '<section class="feature story">'+photo(food?8:0,brand)+'<div class="copy"><small>'+tag+'</small><h2>'+line+'</h2><p>'+story+'</p><b>'+info+'</b></div></section><section class="wrap"><h2>'+(food?'방문 안내':'이용 안내')+'</h2>'+faq()+'<a class="cta" href="#list">'+menu+' 보기 →</a></section>'}
-function faq(){return (food?[['방문 시간',info+' · 방문 전 영업시간을 확인해 주세요.'],['메뉴 구성','메뉴를 골라 내 식탁에 담고, 인원수에 맞춰 한 사람당 예상 금액을 확인할 수 있습니다.'],['알레르기 안내','메뉴 설명에는 일부 재료만 표시됩니다. 식품 알레르기가 있다면 주문 전에 매장에 확인해 주세요.']]:[['배송비','주문 금액 50,000원 이상은 무료 배송이며, 그 외 배송비는 3,200원입니다.'],['상품 안내',info],['주문 확인','장바구니에서 수량과 옵션별 금액을 확인하고 주문 내역을 인쇄하거나 PDF로 저장할 수 있습니다. 실제 결제는 연결되어 있지 않습니다.']]).map(([a,b])=>'<details><summary>'+a+'</summary><p>'+b+'</p></details>').join('')}
+function about(){return '<section class="feature story">'+photo(food?8:0,brand)+'<div class="copy"><small>'+tag+'</small><h2>'+line+'</h2><p>'+story+'</p><b>'+info+'</b></div></section><section class="wrap"><h2>'+(key==='forno'?'주문 안내':food?'방문 안내':'이용 안내')+'</h2>'+faq()+'<a class="cta" href="#list">'+menu+' 보기 →</a></section>'}
+function faq(){return (food?[[key==='forno'?'수령 안내':'방문 시간',key==='forno'?'피자는 냉동 배송 또는 매장 수령을 선택할 수 있습니다. 그 외 메뉴는 매장 수령만 가능합니다.':info+' · 방문 전 영업시간을 확인해 주세요.'],['메뉴 구성','메뉴를 골라 내 식탁에 담고, 인원수에 맞춰 한 사람당 예상 금액을 확인할 수 있습니다.'],['알레르기 안내','메뉴 설명에는 일부 재료만 표시됩니다. 식품 알레르기가 있다면 주문 전에 매장에 확인해 주세요.']]:[['배송비','주문 금액 50,000원 이상은 무료 배송이며, 그 외 배송비는 3,200원입니다.'],['상품 안내',info],['주문 확인','장바구니에서 수량과 옵션별 금액을 확인하고 주문 내역을 인쇄하거나 PDF로 저장할 수 있습니다. 실제 결제는 연결되어 있지 않습니다.']]).map(([a,b])=>'<details><summary>'+a+'</summary><p>'+b+'</p></details>').join('')}
 function gallery(i){
  const captions=soda?['과일의 빛깔','한 잔의 탄산','한 손에 잡히는 크기']:press?['종이와 잉크의 질감','손에 들었을 때','인쇄물 구성']:['가까이서 본 마감','착용 모습','선물 포장']
  const messages=soda?['유자 껍질의 향을 살리려면 얼음을 반만 채우고 잔을 기울여 천천히 따라 보세요.','라임 한 조각을 잔 가장자리에 문지르고 민트 잎을 살짝 쳐서 얹어 보세요.','차갑게 얼린 포도 몇 알을 얼음 대신 넣으면 마지막 한 모금까지 진하게 즐길 수 있습니다.']:press?['앞면에는 짧은 인사를, 뒷면에는 손글씨를 남겨 보세요. 밝은 글자가 짙은 바탕에서 선명하게 드러납니다.','상호를 한 줄로 배치하고 사방에 여백을 남겼습니다. 짧은 이름일수록 글자가 크게 인쇄됩니다.','벽에 붙였을 때 시선이 먼저 닿는 곳에 큰 기호를 배치했습니다. 이름이나 전시 제목은 위쪽 한 줄에 담아 보세요.']:['흑진주를 한 바퀴 감싼 금빛 테두리가 옆모습에 작은 빛을 더합니다. 한 쌍으로 구성됩니다.','기본 길이는 42cm입니다. 목선이 높은 옷을 입을 때는 여유 체인으로 최대 3cm 길게 연출할 수 있습니다.','한쪽 끝을 열어 둬 밴드 사이로 피부가 살짝 보입니다. 호수에 맞게 착용하고 양쪽 끝을 무리하게 벌리지 마세요.']
@@ -37,13 +37,27 @@ function detail(i){
  const sheet=q('.paper')
  if(sheet){sheet.style.background=['#163ce4','#faedcf','#ff5920'][opt.selectedIndex];sheet.style.color=opt.selectedIndex?'#161516':'white';sheet.querySelector('b').textContent=txt.value;sheet.querySelector('b').style.fontSize=Math.min(21,81/Math.max(1,txt.value.length))+'cqw'}}
  }
- q('#original').onclick=()=>{spin.hidden=true;v.innerHTML=photo(i+1,items[i])}
+ q('#original').onclick=()=>{spin.hidden=true;document.body.append(spin);v.innerHTML=photo(i+1,items[i])}
  q('#second').onclick=()=>{
  if(soda){
  v.replaceChildren(spin);spin.hidden=false
- function useModel(){if(!v.isConnected)return;if(window.flavor)window.flavor(i);else v.innerHTML=photo(i+1,items[i])}
- if(!script){script=document.createElement('script');script.src=compact13?'touchspin13.js':'soda.js';script.onload=useModel;script.onerror=useModel;document.body.append(script)}
- else useModel()
+ function useModel(){
+  if(!v.isConnected||!v.contains(spin))return
+  if(window.flavor)window.flavor(i)
+  else {spin.hidden=true;document.body.append(spin);v.innerHTML=photo(i+1,items[i])}
+ }
+ if(window.flavor)useModel()
+ else {
+  if(!script){
+   script=document.createElement('script');script.src=compact13?'touchspin13.js':'soda.js'
+   script.addEventListener('error',()=>{script=null},{once:true});document.body.append(script)
+  }
+  if(script.dataset.loaded)useModel()
+  else {
+   script.onload=()=>{script.dataset.loaded='1';useModel()}
+   script.onerror=useModel
+  }
+ }
  }else if(press){v.innerHTML='<div class="proof"><div class="paper type'+i+'"><span>✳</span><b></b></div></div>';update()}
  else if(food)v.innerHTML=photo(7,'주방 풍경')
  else v.innerHTML=main.querySelectorAll('[data-enlarge]')[1].innerHTML
@@ -51,25 +65,32 @@ function detail(i){
  if(press)opt.selectedIndex=i;individual9(i)
  form.oninput=()=>{if(press&&!q('.paper'))q('#second').click();update()};update()
  form.onsubmit=e=>{e.preventDefault();let label=[opts[opt?.selectedIndex||0],txt?.value.trim()].filter(Boolean).join(' / '),n=+qty.value,match=bag.find(b=>b.i===i&&b.label===label)
+ if(e.submitter?.id==='buy20'){checkoutShop20([{i,label,n,unit:price()}]);return}
  if(match&&match.n+n<=99)match.n+=n;else bag.push({i,label,n,unit:price()})
  save();location.hash='bag'}
 }
 function save(){try{localStorage.setItem(storage,JSON.stringify(bag))}catch{}}
 function cart(review){
  const total=bag.reduce((a,b)=>a+b.unit*b.n,0),ship=total<50000&&total&&!food?3200:0
- main.innerHTML='<section class="wrap narrow"><h2>'+(review?(food?'방문 계획':'주문서 미리보기'):bagName)+'</h2>'+(!bag.length?'<p>아직 담은 항목이 없습니다.</p>':bag.map(({i,label,n,unit,proof},j)=>'<div class="entry">'+(proof&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(proof)?'<img src="'+proof+'" alt="편집한 시안">':photo(i+1,items[i]))+'<div><a href="#p'+i+'">'+items[i]+'</a><p>'+esc(label)+'</p>'+(review?n+'개':'<button data-index="'+j+'" data-d="-1" aria-label="줄이기">−</button> '+n+' <button data-index="'+j+'" data-d="1" aria-label="늘리기">＋</button> <button data-index="'+j+'" data-d="0">삭제</button>')+'</div><b>'+money(unit*n)+'</b></div>').join('')+(food?'<label>식사 인원<select id="person">'+Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'명</option>').join('')+'</select></label><p id="share"></p>':'<p>상품 금액 '+money(total)+'　배송비 '+money(ship)+'</p>')+'<h3>합계　'+money(total+ship)+'</h3>'+(review?'<p>'+(food?info+' · 실제 예약이 접수되지 않습니다.':'주문 내역 확인용입니다. 결제 및 배송은 진행되지 않습니다.')+'</p><button class="cta" id="print">인쇄 / PDF 저장</button>　<a href="#bag">수정</a>':'<a class="cta" href="#review">'+(food?'방문 계획 보기':'주문서 확인')+' →</a>'))+'<p><a href="#list">← '+menu+' 더 보기</a></p></section>'
+ main.innerHTML='<section class="wrap narrow"><h2>'+(review?(food?'인원별 금액':'주문서 미리보기'):bagName)+'</h2>'+(!bag.length?'<p>아직 담은 항목이 없습니다.</p>':bag.map(({i,label,n,unit,proof},j)=>'<div class="entry">'+(proof&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(proof)?'<img src="'+proof+'" alt="편집한 시안">':photo(i+1,items[i]))+'<div><a href="#p'+i+'">'+items[i]+'</a><p>'+esc(label)+'</p>'+(review?n+'개':'<button data-index="'+j+'" data-d="-1" aria-label="줄이기">−</button> '+n+' <button data-index="'+j+'" data-d="1" aria-label="늘리기">＋</button> <button data-index="'+j+'" data-d="0">삭제</button>')+'</div><b>'+money(unit*n)+'</b></div>').join('')+(food?'<label>식사 인원<select id="person">'+Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'명</option>').join('')+'</select></label><p id="share"></p>':'<p>상품 금액 '+money(total)+'　배송비 '+money(ship)+'</p>')+'<h3>합계　'+money(total+ship)+'</h3>'+(review?'<p>'+(food?'배송비 별도 · 실제 예약이 접수되지 않습니다.':'주문 내역 확인용입니다. 결제 및 배송은 진행되지 않습니다.')+'</p><button class="cta" id="print">인쇄 / PDF 저장</button>　<a href="#bag">수정</a>':'<a class="cta" href="#review">'+(food?'인원별 금액 보기':'주문서 확인')+' →</a>'))+'<p><a href="#list">← '+menu+' 더 보기</a></p></section>'
  main.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>{let j=+b.dataset.index,d=+b.dataset.d;if(!d)bag.splice(j,1);else bag[j].n=Math.max(1,Math.min(99,bag[j].n+d));save();render()})
  if(q('#person')){let a=q('#person');a.value=String(people);a.onchange=()=>{people=+a.value;q('#share').textContent='한 사람당 약 '+money(Math.round(total/people))};a.onchange()}
  if(q('#print'))q('#print').onclick=()=>window.print()
+ if(bag.length){
+ const link=main.querySelector('#print,a[href="#review"]')
+ link.insertAdjacentHTML('beforebegin','<button class="cta goCart20">주문하기 →</button> '+(key==='forno'&&bag.some(r=>r.i>=3)?'<p>피자 이외의 메뉴를 담으면 매장 수령만 가능합니다.</p>':''))
+ q('.goCart20').onclick=()=>checkoutShop20(bag,true)
+ }
 }
 let people=2
-function render(){dispose7();dispose7=()=>{};
+function render(){dispose7();
+ main.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});dispose7=()=>{};
  spin.hidden=true;document.body.append(spin)
  const page=location.hash.slice(1),i=Number(page.slice(1));document.body.classList.toggle('home7',['','home','maker'].includes(page))
- q('header').innerHTML='<a class="brand" href="#home">'+brand+'</a><nav><a href="#list">'+menu+'</a><a href="#about">'+(food?'매장 안내':'브랜드')+'</a></nav><a href="#bag">'+bagName+' ('+bag.reduce((a,b)=>a+b.n,0)+')</a>'
- if(/^p[0-5]$/.test(page)&&items[i]){detail(i);detail11(i)}
+ q('header').innerHTML='<a class="brand" href="#home">'+brand+'</a><nav><a href="#list">'+menu+'</a><a href="#about">'+(key==='forno'?'이야기':food?'매장 안내':'브랜드')+'</a></nav><a href="#bag">'+bagName+' ('+bag.reduce((a,b)=>a+b.n,0)+')</a>'
+ if(/^p[0-5]$/.test(page)&&items[i]){detail(i);detail11(i);enhance20(i)}
  else if(['bag','review'].includes(page))cart(page==='review')
- else if(page==='about')main.innerHTML=about()
+ else if(page==='about')main.innerHTML=(key==='forno'?heritage20():'')+about()
  else if(page==='list'){
  main.innerHTML=list()
  function filter(){let count=0;main.querySelectorAll('.item').forEach((a,j)=>{const g=q('#group')?.selectedIndex,s=q('#sort').selectedIndex;a.hidden=!!((g&&g!==(j<3?1:2))||!a.textContent.includes(q('#find').value.trim()));a.style.order=s?prices[j]*(s===1?1:-1):j;if(!a.hidden)count++});q('#empty').hidden=!!count}
@@ -114,10 +135,10 @@ function scene7(){
  hero.innerHTML=`<section class="salon"><div class="wall"><small>N° 01　/　NOIR</small><h1>Quiet<br><i>Lustre</i></h1><p>빛을 머금은 흑진주</p><a href="#list">컬렉션 전체 보기　→</a></div><div class="showcase">${play7('lustre')}</div><div class="catalogue"><small>THE COLLECTION　 /　03</small>${items.map((n,i)=>'<a href="#p'+i+'">'+photo7(i)+'<span>0'+(i+1)+'<b>'+n+'</b>'+money(prices[i])+'</span>↗</a>').join('')}</div></section><div class="styling">${photo(0,brand)}<div><small>THE PORTRAIT</small><h2>작은 빛 하나로.</h2><p>${story}</p>${link7(0)}</div></div>`
  videoInit()
  }else if(key==='forno'){
- hero.innerHTML=`<section class="cinema">${play7('oven10')}<div class="cinTitle"><small>CUCINA A LEGNA　 /　 SEOUL</small><h1>Forno <i>Sera</i></h1><p>화덕에서 갓 구운 피자와 파스타로 차린 저녁.</p><a href="#list">오늘의 메뉴 보기　↗</a></div><div class="strip7"><span>FORNO SERA　 /　 PIZZA</span><span>${info}</span></div></section>
+ hero.innerHTML=`<section class="cinema">${play7(compact13?'oven10':'oven20')}<div class="cinTitle"><small>CUCINA A LEGNA　 /　 SEOUL</small><h1>Forno <i>Sera</i></h1><p>화덕에서 갓 구운 피자와 파스타로 차린 저녁.</p><a href="#list">오늘의 메뉴 보기　↗</a></div><div class="strip7"><span>FORNO SERA　 /　 PIZZA</span><span>${info}</span></div></section>
  <section class="courses"><div><small>LA CARTA</small><h2>Dinner</h2>${items.map((n,i)=>'<a data-course="'+i+'" href="#p'+i+'"><em>0'+(i+1)+'</em><b>'+n+'</b>'+money(prices[i])+' ↗</a>').join('')}</div><div class="dish7"></div></section>`
  videoInit()
- one('.cinema video').poster='assets/lite/oven10.jpg'
+ one('.cinema video').poster='assets/lite/oven20.jpg'
  one('.dish7').innerHTML=photo7(0);all('[data-course]').forEach((a,i)=>a.onmouseenter=a.onfocus=()=>one('.dish7').innerHTML=photo7(i))
  }else if(key==='dam'){
  hero.innerHTML=`<section class="noren"><div class="ink7"><small>手打　　SOBA</small><h1>담소바</h1><p>메밀국수와 곁들임</p><button class="raise">주방 보기　↑</button></div><div class="kitchen7">${photo(8,brand)}<div class="panels">${[0,1,2,3].map(i=>'<button aria-label="주방 보기"><span>'+['담','소','바','麵'][i]+'</span></button>').join('')}</div></div>
@@ -239,7 +260,7 @@ function individual9(i){
  box.insertBefore(frm,photoBox);q('#second').click()
  }else if(key==='forno'){
  before(box,'<div class="carta9"><small>FORNO SERA　 /　LA CARTA</small><h1>'+items[i]+'</h1>'+nav9+'</div>')
- const story=q('.feature.story');story.innerHTML='<video src="'+mediaPath13+'oven10.mp4" poster="assets/lite/oven10.jpg"  data-controls playsinline loop muted preload="metadata"></video><div class="copy"><h2>화덕에 굽는 피자</h2><p>'+story.querySelector('p').textContent+'</p></div>'
+ const story=q('.feature.story');story.innerHTML='<video src="'+mediaPath13+(compact13?'oven10':'oven20')+'.mp4" poster="assets/lite/oven20.jpg"  data-controls playsinline loop muted preload="none"></video><div class="copy"><h2>화덕에 굽는 피자</h2><p>'+story.querySelector('p').textContent+'</p></div>'
  }else if(key==='dam'){
  slide(box,'<div class="sign9">'+items[i]+'</div>');after(box,nav9)
  q('.feature.story').classList.add('serve9')
@@ -319,7 +340,9 @@ function stories11(){
   find('.cinTitle').innerHTML='<small>CUCINA A LEGNA　 /　 SEOUL</small><h1>Forno<br><i>Sera</i></h1><p>장작불에 구운 피자와 생면 파스타</p><a href="#list">저녁 메뉴 보기　↗</a>'
   root.insertAdjacentHTML('beforeend','<div class="dinner11"><span>오늘 저녁엔</span>'+buttonList(x=>x,3)+'<a></a></div><div class="plate11"></div>')
   pick('.oven11',3,i=>{const a=find('.dinner11 a');a.href='#p'+i;a.textContent=money(prices[i])+'　↗';find('.plate11').innerHTML=still(i)})
-  find('.cinTitle p').textContent='장작불에 구운 피자와 파스타'
+  find('.cinTitle p').textContent='연희동 화덕에서 집으로, 마지막 한 번은 우리 집 오븐에서.'
+  find('.cinTitle a').textContent='냉동 피자 주문하기　↗';find('.cinTitle a').href='#p0'
+  root.insertAdjacentHTML('afterend',heritage20())
  }else if(key==='dam'){
   fill(area,'<section class="soba11"><div class="silk11"><small>메밀국수 전문점</small><h1>담소바</h1><div>'+buttonList((x,i)=>['판메밀','새우튀김','오리 온소바'][i],3)+'</div></div><div class="bowl11"></div><div class="menu11"><small></small><h2></h2><p></p><a></a></div></section>')
   pick('.soba11',3,i=>{

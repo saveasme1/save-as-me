@@ -1,0 +1,26 @@
+.stage10>div:first-child h1{font-size:clamp(36px,4.75vw,82px)!important;letter-spacing:-.075em;line-height:1.14;word-break:keep-all}
+#chain10{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+#chain10 button{grid-column:span 1!important}
+.show10 #step10{height:auto!important;min-height:3.3em;line-height:1.45!important;word-break:keep-all;white-space:normal!important;padding-right:44px}
+.cycle20{width:min(91%,1280px);margin:12px auto 0;padding:5px 0 14px;font-size:15px;line-height:1.65;color:#173369;word-break:keep-all}
+.cycle20 summary{width:fit-content;cursor:pointer;font-weight:700}
+.cycle20 ol{display:grid;grid-template-columns:repeat(4,1fr);padding:0;gap:26px;list-style:none;margin:24px 0}
+.cycle20 li{border-top:1px solid #afc4ea;padding-top:12px}
+.cycle20 p{margin-top:6px}
+.cycle20 a{color:#173edb}
+@media(min-width:801px){#stores .scGrid14{grid-template-columns:repeat(6,1fr)}#stores .scGrid14>a{grid-column:span 2}#stores .scGrid14>a:nth-child(-n+2){grid-column:span 3}#stores .scGrid14>a:nth-child(-n+2) .scMedia14{aspect-ratio:2/1}}
+@media(max-width:800px){#chain10{grid-template-columns:repeat(4,1fr)!important;row-gap:5px}#chain10 button{font-size:clamp(12px,3.3vw,14px)!important;min-height:46px;white-space:nowrap}.cycle20 ol{grid-template-columns:repeat(2,1fr)}.stage10>div:first-child h1{font-size:clamp(32px,9.2vw,52px)!important}.show10 #step10{min-height:4.35em;font-size:15px!important}.stage10>div:first-child h1 br{display:block!important}}
+@media(max-width:520px){.cycle20 ol{grid-template-columns:1fr;gap:12px}}
+
+@media(max-width:800px){
+ .scHead14 .scLinks14{grid-template-columns:.8fr 1.8fr 1.28fr 1.53fr 1.03fr!important}
+ .scHead14 .scLinks14 button{white-space:nowrap;font-size:clamp(11px,3.35vw,15px)!important}
+ #stores .scGrid14{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ #stores .scGrid14>a{grid-column:span 2}
+ #stores .scGrid14>a:nth-child(-n+2){grid-column:span 3}
+ #stores .scGrid14>a:nth-child(-n+2) .scMedia14{aspect-ratio:1.45!important}
+ .show10 #step10{min-height:3em!important}
+}
+
+.art10 video,.art10 img{mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent)!important;mask-composite:intersect!important}
+@media(max-width:430px){.show10 #step10{padding-left:0!important;padding-right:0!important;width:calc(100% - 51px)!important;max-width:none!important;min-height:4.35em!important}}
