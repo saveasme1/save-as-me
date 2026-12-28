@@ -1,0 +1,81 @@
+@font-face{font-family:PC;src:url(../assets/lite/text450.woff2);font-weight:100 549;font-display:swap}@font-face{font-family:PC;src:url(../assets/lite/text750.woff2);font-weight:550 1000;font-display:swap}
+body{margin:0;color:#13203b;background:white;font:16px/1.55 PC,system-ui,sans-serif;word-break:keep-all}
+.pcBar,#pc,#pc *{box-sizing:border-box}
+.pcBar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e0e6f0;padding:19px 5vw}
+.pcBar a{color:#152b57;font-size:15px;font-weight:700;text-decoration:none}
+footer.pcBar{border-top:1px solid #dce4f2;border-bottom:0}
+#pc{width:min(1160px,91%);margin:4vw auto;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}
+#pc [hidden]{display:none!important}
+#pc button,#pc input,#pc summary{font:inherit;color:inherit}
+#pc button,#pc summary{cursor:pointer}
+#pc button:not(.mb-editor-cta){border:1px solid #d8dfeb;background:white;border-radius:11px;padding:9px 14px;min-height:44px;font-weight:650;font-size:15px}
+#pc button[aria-pressed=true]{background:#18336b;color:white;border-color:#18336b}
+#pc button:disabled{opacity:.4;cursor:default}
+.pcArt{background:linear-gradient(150deg,#f0f4ff,#e5ebf7);border-radius:22px;position:sticky;top:24px;text-align:center;padding:25px}
+.pcShow{display:grid;place-items:center;height:clamp(345px,55vh,640px)}
+.pcPhysical{height:88%;aspect-ratio:54/86;border-radius:5.56% / 3.49%;background:white;box-shadow:0 1px 2px #0e213b24,0 6px 12px #0c2d4e14,0 25px 45px #2435481f;overflow:hidden;display:grid}
+.pcPhysical img{height:100%;width:100%;object-fit:cover;min-height:0;min-width:0}
+.pcSides,.pcModes,.pcCounter,#extras,.pcLocal{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+#pc .pcSides button{padding:7px 22px}
+#pcCaption{display:block;font-size:14px;color:#445878;margin-top:15px}
+.pcKicker{font-weight:700;color:#234ef7;font-size:14px}
+#pc h1{font-size:clamp(28px,3.15vw,47px);line-height:1.18;letter-spacing:-.055em;margin:9px 0}
+#pc h2{font-size:17px;margin:0;font-weight:700;letter-spacing:-.02em}
+#pc small{font-size:13px;display:block;font-weight:500}
+#pc h2 small{display:inline;margin-left:4px}
+.pcMeta{color:#42516c;margin:8px 0 20px}
+.pcOptions{border-top:1px solid #dce3ed;padding:18px 0}
+.pcRow{display:grid;grid-template-columns:23% 1fr;align-items:center;margin-bottom:15px}
+.pcModes,.pcCounter{flex-wrap:nowrap}
+.pcModes button{flex:1}
+#pc .pcCounter input{min-width:0;width:100%;max-width:100%;text-align:center;border-radius:10px;border:1px solid #cfd7e5;min-height:44px;font-weight:700;appearance:textfield}
+.pcCounter input::-webkit-inner-spin-button{appearance:none}
+.pcQuick{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.pcQuick div{font-size:14px;color:#415273;grid-column:span 4;text-align:center;margin-bottom:4px}
+.pcQuick div+div{grid-column:span 3}
+#pc .pcQuick button,#pc #extras button{padding:6px 3px}
+#extras{margin-top:9px;gap:4px}
+#pc #extras button{flex:auto;font-size:14px}
+#pcBill{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;background:#f1f5fc;border-radius:12px;font-size:15px}
+#price{white-space:nowrap;font-size:23px}
+.pcNote,#pcStatus,#files{font-size:14px;color:#4b5d77;margin:10px 0 16px}
+#pcStatus{text-align:center}
+#pc .mb-editor-cta{background:#204df5;color:white;border:0;font-size:18px;font-weight:700;min-height:54px;width:100%;border-radius:12px}
+#pc details{border-top:1px solid #d5dfed;border-bottom:1px solid #d5dfed;padding:13px 0;font-size:15px}
+#pc summary{font-weight:700}#pc input{max-width:100%}#files{white-space:pre-line;overflow-wrap:anywhere}.pcLocal{margin-bottom:16px}
+@media(max-width:820px){#pc{display:flex;flex-direction:column;gap:24px;max-width:590px;margin:20px auto}#pc>*{width:100%}.pcArt{position:static;padding:12px;display:grid;grid-template-columns:44% 56%;align-items:center}.pcShow{height:166px;grid-row:1/3}.pcSides{align-self:end}#pc .pcSides button{font-size:14px;padding:6px 12px}#pcCaption{align-self:start;font-size:13px;padding:0 4px;margin-top:10px}.pcMeta{font-size:15px;margin:6px 0 14px}#pc h2{font-size:15px}#pc .pcModes button{font-size:14px;padding:7px 1px}.pcBar a{font-size:14px}#pc .pcRow{grid-template-columns:24% 1fr}#pc .pcQuick button{min-width:0;font-size:14px}.pcQuick div{font-size:13px}#pc #extras button{font-size:13px}#price{font-size:19px}}
+
+/* Reserve the phone workspace for artwork. Finishing tools appear for offset runs. */
+@media(max-width:1024px){
+ #zeronMbEditorModal .mb-pc-strip .mb-pc-tools.is-small{display:none!important}
+ #zeronMbEditorModal #zeronMbEditorCanvasStage{min-height:0!important}
+ #zeronMbEditorModal .mb-pc-strip:has(.is-small) .mb-pc-sides{flex-direction:row}
+ #zeronMbEditorModal .mb-card-job:has([data-open][aria-expanded=true]){z-index:105!important}
+}
+@media(max-width:580px) and (max-height:700px){
+ #zeronMbEditorModal #mbPrintLocation small{display:none}
+ #zeronMbEditorModal #mbPrintLocation{padding-block:2px!important;min-height:28px!important}
+ #zeronMbEditorModal .mb-card-job{padding-block:2px;gap:2px}
+ #zeronMbEditorModal .mb-editor-canvas-fab-rail .mb-editor-canvas-fab-group{margin-block:0!important}
+ #zeronMbEditorModal #zeronMbEditorAlignFloat{gap:2px!important}
+}
+@media(min-width:581px) and (max-width:1024px) and (max-height:530px){
+ #zeronMbEditorModal .mb-editor-panel:has(.mb-card-job){display:grid!important;grid-template-columns:minmax(0,1fr) min(53%,390px);grid-template-rows:auto auto auto auto minmax(0,1fr);align-items:stretch}
+ #zeronMbEditorModal .mb-editor-panel>.mb-editor-head{grid-column:1/3;grid-row:1;padding:4px 8px!important;min-height:0!important}
+ #zeronMbEditorModal .mb-editor-panel>.mb-editor-body{grid-column:1;grid-row:2/6;min-width:0;min-height:0!important;height:100%!important}
+ #zeronMbEditorModal .mb-editor-panel>.mb-display-tools{grid-column:2;grid-row:2}
+ #zeronMbEditorModal #mbPrintLocation{grid-column:2;grid-row:3;min-height:26px!important;padding-block:2px!important}
+ #zeronMbEditorModal #mbPrintLocation small{display:none}
+ #zeronMbEditorModal .mb-editor-panel>.mb-card-job{grid-column:2;grid-row:4;display:grid;grid-template-columns:1fr auto;gap:3px;padding:4px;font-size:12px}
+ #zeronMbEditorModal .mb-card-job .mb-pc-mode{grid-column:1/-1}
+ #zeronMbEditorModal .mb-card-job [data-stock]{flex:1;padding-inline:2px;font-size:12px;height:32px}
+ #zeronMbEditorModal .mb-card-job .mb-pc-stock{gap:4px}
+ #zeronMbEditorModal .mb-card-job output{min-width:0}
+ #zeronMbEditorModal .mb-card-job output small{display:none}
+ #zeronMbEditorModal .mb-card-job [data-price]{font-size:14px}
+ #zeronMbEditorModal .mb-editor-panel>.mb-pc-strip{grid-column:2;grid-row:5;display:block;overflow-y:auto;padding:4px}
+ #zeronMbEditorModal .mb-pc-strip:has(.mb-pc-tools) .mb-pc-sides{flex-direction:row}
+ #zeronMbEditorModal .mb-pc-strip .mb-pc-tools button{padding-inline:4px;font-size:12px}
+ #zeronMbEditorModal .mb-pc-strip .mb-pc-tools{width:100%}
+}
+

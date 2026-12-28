@@ -141,7 +141,7 @@ function pressStudio7(hero){
  hero.innerHTML=`<section class="studio7"><div class="rail7"><small>FORM　/　PRINT LAB</small><h1>인쇄 작업실</h1><p>만들고 싶은 인쇄물을 고르세요.</p>${items.map((n,i)=>'<button data-format="'+i+'">0'+(i+1)+'　'+n+'</button>').join('')}<button class="maker7">MakerBridge<br><b>포토카드 편집기 ↗</b></button></div>
  <div class="workspace7"><div class="ruler7"><b>앞면</b><span id="mm7"></span><button id="reset7">초기화 ↺</button></div><div class="paper7"><canvas id="card7" aria-label="인쇄물 시안. 글자나 로고를 끌어 이동하세요"></canvas></div><p>글자와 로고를 끌어 배치하세요. 점선은 안전 여백입니다.</p></div>
  <div class="tools7"><small>DESIGN　 /　01</small><label>큰 글자<input maxlength="28" id="top7"></label><label>작은 글자<input maxlength="54" id="sub7"></label><label>글꼴<select id="face7"><option>고딕</option><option>명조</option><option>기울임</option></select></label><label>크기<input type="range" min="4" max="30" id="font7"></label><label>종이색<input type="color" id="bg7"></label><label>잉크색<input type="color" id="fg7"></label><label class="file7">로고 추가<input id="file7" type="file" accept="image/png,image/jpeg,image/webp"></label><label>로고 크기<input type="range" id="logo7" min="5" max="54"></label><button id="png7">시안 PNG 저장 ↓</button><button id="add7"></button></div></section>
- <section id="mb7" hidden><div><b>MakerBridge　 /　포토카드 86 × 54 mm</b><button id="return7">작업실로 돌아가기 ×</button></div><p>상상필드의 포토카드 전용 편집기입니다. 편집 완료 시 도안이 서버에 저장될 수 있습니다. 실제 결제는 진행되지 않습니다.</p><iframe title="상상필드 메이커브릿지 포토카드 편집기"></iframe></section>`+list(true)
+ `+list(true)
  const a=s=>hero.querySelector(s),f=Array.from(hero.querySelectorAll('[data-format]')),c=a('#card7'),g=c.getContext('2d'),mm=[[148,100],[90,50],[297,420]]
  let i,points,boxes,logo,sel,offset
  const value=n=>a('#'+n+'7').value
@@ -174,13 +174,8 @@ function pressStudio7(hero){
  c.onpointermove=e=>{if(!c.hasPointerCapture(e.pointerId)||!(sel>=0))return;let pos=coords(e);points[sel]=pos.map((v,j)=>{let max=j?c.height:c.width,half=boxes[sel][j+2]/2;return Math.max(half,Math.min(max-half,v-offset[j]))/max});draw()}
  a('#png7').onclick=()=>{draw(false);let d=document.createElement('a');d.download='FORM-'+mm[i].join('x')+'.png';d.href=c.toDataURL();d.click();draw()}
  a('#add7').onclick=()=>{draw(false);let thumb=document.createElement('canvas');thumb.width=280;thumb.height=Math.round(280*c.height/c.width);thumb.getContext('2d').drawImage(c,0,0,280,thumb.height);draw();bag.push({i,label:[value('top'),value('sub'),value('bg')].join(' / '),unit:prices[i],n:1,proof:thumb.toDataURL('image/jpeg',.9)});save();location.hash='bag'}
- a('#return7').onclick=()=>{a('#mb7').hidden=true;a('.studio7').hidden=false}
- a('.maker7').onclick=()=>{
- if(!location.hostname.endsWith('cafe24.com')){window.open('https://ssfd1.cafe24.com/skin-skin6/saveas6.html?brand=press#maker','_blank','noopener');return}
- a('.studio7').hidden=true;a('#mb7').hidden=false;const frame=a('#mb7 iframe')
- if(!frame.srcdoc)frame.srcdoc=`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://app.0-1.co.kr/css/zeron_mb_editor.css"><style>body{font:16px sans-serif;padding:14px}h1{font-size:21px}main{margin:auto;max-width:1160px}</style><script>window.__MB_EDITOR_CONFIG__={mallId:"ssfd1",productNo:"40",apiBase:"https://app.0-1.co.kr/api/v1",appBase:"https://app.0-1.co.kr"}</script><body><main class="xans-product-detail"><div class="infoArea"><h1>나의 포토카드</h1><table class="xans-product-option"><tbody><tr class="xans-product-addoption"><th>MakerBridge디자인</th><td><input type="text" name="add_option0" class="input_addoption" maxlength="200"></td></tr></tbody></table><div id="totalProducts"></div><div class="xans-product-action" id="actionCart"></div></div></main><script src="https://app.0-1.co.kr/js/zeron_mb_editor.js"></script></body></html>`
- }
- if(location.hash==='#maker'&&location.hostname.endsWith('cafe24.com'))a('.maker7').click()
+ a('.maker7').onclick=()=>location.assign('photocard.html#edit')
+ if(location.hash==='#maker')location.replace('photocard.html#edit')
 }
 
 window.onhashchange=render;render()

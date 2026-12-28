@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: blob: https://api.0-1.co.kr https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https://api.0-1.co.kr/fonts/ https://fonts.gstatic.com https://cdn.jsdelivr.net; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>양면 포토카드 편집기 · 메이커브릿지</title>
+<link rel="icon" href="assets/disk.png">
+<link rel="stylesheet" href="card/editor.css">
+<link rel="stylesheet" href="card/studio.css">
+<script defer src="card/studio.js"></script></head>
+<body><header class="pcBar"><a href="maker.html">← 메이커브릿지</a><a href="https://store.cafe24.com/kr/apps/41729" target="_blank" rel="noopener">카페24 앱스토어 ↗</a></header>
+<main id="pc" class="xans-product-detail">
+<section class="pcArt"><div class="pcShow" id="pcShow"><div class="pcPhysical"><img alt="앞면 백카드" id="pcFront" hidden></div></div>
+<div class="pcSides"><button aria-pressed="true" data-show="front">앞면</button><button aria-pressed="false" data-show="back">뒷면</button></div>
+<span id="pcCaption">사진이 없는 흰색 카드에서 시작합니다.</span></section>
+<section class="infoArea"><div class="pcKicker">MakerBridge　 /　편집 체험</div><h1>양면 PVC 포토카드</h1><p class="pcMeta">완성 54 × 86 mm　·　모서리 반경 3 mm</p>
+<div class="pcOptions">
+<div class="pcRow"><h2>인쇄 방식</h2><div class="pcModes"><button data-unit="1" aria-pressed="true">소량 인쇄<small>1~50장</small></button><button data-unit="500" aria-pressed="false">옵셋 인쇄<small>500장</small></button></div></div>
+<div id="unitBlock"><div class="pcRow"><h2>수량</h2><div class="pcCounter"><button aria-label="한 장 빼기" id="minus">−</button><input aria-label="수량" type="number" inputmode="numeric" min="1" max="50" step="1" value="1" id="qty"><button aria-label="한 장 더하기" id="plus">＋</button></div></div>
+<div class="pcQuick"><div>잉크젯 · 1~20장</div><div>UV · 21~50장</div><button>1</button><button>5</button><button>10</button><button>20</button><button>21</button><button>30</button><button>50</button></div></div>
+<div hidden id="bulkBlock"><div class="pcRow"><h2>표면</h2><div class="pcModes"><button data-finish="유광" aria-pressed="true">유광</button><button data-finish="무광" aria-pressed="false">무광</button></div></div><h2>후가공 <small>종류별 30,000원 추가</small></h2><div id="extras"></div></div>
+</div>
+<div id="pcBill"><span id="method"></span><b id="price"></b></div>
+<p class="pcNote" id="lead"></p>
+<table class="xans-product-option" hidden><tbody><tr class="xans-product-addoption"><th>MakerBridge디자인</th><td><input type="text" name="add_option0" class="input_addoption" maxlength="200"></td></tr></tbody></table>
+<div id="totalProducts"></div><div id="totalPrice"></div>
+<div class="xans-product-action" id="actionCart"></div>
+<div id="pcStatus" role="status">편집기를 준비하고 있습니다.</div>
+<div class="pcLocal" hidden><button id="keep">도안 파일 내려받기</button><button id="erase">저장한 도안 지우기</button></div>
+<details><summary>완성한 도안 첨부</summary>
+<p>파일명에 앞면과 뒷면을 구분해 주세요. 후가공이 있다면 종류와 위치, 시작 번호를 적은 파일도 함께 선택하세요.</p>
+<input type="file" id="attachments" multiple aria-label="인쇄할 도안 첨부">
+<p class="pcNote">파일당 최대 10MB · 최대 5개</p><div id="files" role="status"></div></details>
+<p class="pcNote">이 화면에서는 주문이나 결제가 진행되지 않습니다. 저장한 도안은 이 브라우저에만 남습니다. 첨부 파일은 이 화면을 닫으면 사라집니다.</p></section>
+</main><footer class="pcBar"><a href="maker.html">메이커브릿지 소개</a><a href="work.html">다른 작업 사례 ↗</a></footer></body></html>
