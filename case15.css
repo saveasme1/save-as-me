@@ -1,0 +1,14 @@
+
+.kkachi .jump15,.paper9 nav a{display:inline-flex;align-items:center;min-height:44px;padding:10px 17px;font-size:16px;border-radius:30px;border:1px solid #cbbfac;background:white;font-weight:650}
+.kkachi .jump15{background:#37281d;color:#fff;border:0;padding:14px 21px;margin-top:14px}
+.kkachi .paper9{width:min(100%,860px);text-align:center;margin-bottom:60px}
+.kkachi .paper9>p{max-width:100%;margin:12px auto 22px;font-size:16px;color:#615747}
+.kkachi .paper9 nav{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 auto 28px}
+.kkachi .paper9 img,.kkachi .paper9 video{width:100%;max-width:none;display:block;height:auto;margin:0}
+.kkachi .paper9 [id],#detail{scroll-margin-top:16px}
+.clip15{position:relative}
+.kkachi .clip15 video{position:absolute;inset:0;height:100%;object-fit:fill;opacity:0}
+.clip15 button{position:absolute;bottom:12px;right:12px;width:44px;height:44px;border:1px solid #fff6;border-radius:50%;background:#000a;color:white;font-size:18px;z-index:1}
+.kkachi .clip15.played15 video{opacity:1}
+.kkachi .scroll15{overflow:hidden;border-radius:12px}
+@media(max-width:700px){.kkachi .paper9>:not(.scroll15){padding-inline:18px}.kkachi .paper9 nav{display:grid;grid-template-columns:repeat(3,1fr)}.paper9 nav a{font-size:14px;justify-content:center;padding-inline:3px}.kkachi .scroll15{border-radius:0}.kkachi .paper9>p{font-size:15px}.kkachi .paper9 h2{font-size:26px}}
