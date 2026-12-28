@@ -1,0 +1,107 @@
+@font-face{font-family:DetailSans;src:url(assets/pretendard-variable.woff2) format('woff2');font-display:swap;font-weight:100 900}
+.pd25{font:16px/1.58 DetailSans,sans-serif;letter-spacing:-.025em;margin:0 auto;width:min(100%,1200px);word-break:keep-all;color:#132856;--ink:#132856;--solid:#1647cf;padding-bottom:60px}
+body .pd25 *{box-sizing:border-box}
+.pd25 button,.pd25 input,.pd25 select{font:inherit;cursor:pointer;letter-spacing:inherit;margin:0;color:inherit;min-height:44px;padding:0 14px;border:1px solid #14234440;background:none;border-radius:10px}
+.pd25 :is(button,a,input,select):focus-visible{outline:3px solid #2862de;outline-offset:3px}
+body .pd25 a{color:inherit;text-decoration:none}
+.pd25 button:active{transform:scale(.98)}
+body .pd25 small,.pd25 .trail25{display:block;font-size:14px;font-weight:600;line-height:1.55;margin:0}
+.pd25 .trail25{padding:16px 0 22px;width:fit-content}
+.pd25 .head25{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:clamp(36px,6vw,96px);align-items:start}
+.pd25 .media25{position:sticky;top:24px;min-width:0}
+.pd25 .frame25,.pd25 .crop25{position:relative;display:block;aspect-ratio:1;width:100%;overflow:hidden}
+.crop25:before{content:"";position:absolute;inset:-1.4%;background-image:var(--sheet);background-size:300% 200%;background-position:var(--x) var(--y);background-repeat:no-repeat}
+.desk25{--sheet:url(assets/editorial25/desk.webp)}.desk25:before{background-size:300% 300%}
+.macro25{--sheet:url(assets/editorial25/macro.webp)}.fruit25{--sheet:url(assets/editorial25/fruit.webp)}
+.pd25 .frame25{background:var(--paper);border-radius:18px}
+.pd25 .frame25 img{height:100%;width:100%;object-fit:contain;display:block}
+.pd25 .thumbs25,.pd25 .choices25{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+.pd25 .thumbs25{justify-content:center}
+.pd25 .thumbs25 button,.pd25 .choices25 a{font-size:15px;font-weight:630;padding:10px 15px;background:transparent;border:1px solid #27334938;border-radius:24px;display:flex;align-items:center;gap:6px;line-height:1.3;min-height:44px}
+.pd25 .thumbs25 button[aria-pressed=true],.pd25 .choices25 a[aria-current]{background:var(--ink);color:white}
+.pd25 .choices25 a i{width:13px;height:13px;border-radius:50%}
+.pd25 form{padding:8px 0;margin:0;min-width:0;display:block}
+body .pd25 .brand25,.pd25 section small:first-child{font-size:13px;letter-spacing:.065em;font-weight:800;color:var(--solid)}
+body .pd25 h1,body .pd25 h2{font:800 clamp(30px,3.25vw,49px)/1.15 DetailSans,sans-serif;letter-spacing:-.052em;margin:12px 0 17px;color:inherit}
+body .pd25 p{font:450 clamp(16px,1.35vw,20px)/1.7 DetailSans,sans-serif;letter-spacing:-.025em;margin:14px 0}
+body .pd25 .spec25{font-size:17px}
+.pd25 .price25{font-size:26px;font-weight:750;letter-spacing:-.04em}
+.pd25 .num25,.pd25 .pack25,.sum25>span,.sum25>strong{display:flex;justify-content:space-between;align-items:center;font-size:16px;gap:12px}
+.pd25 .num25,.pd25 .pack25{padding:19px 0;border-top:1px solid #1424442b;margin:21px 0 0;font-weight:700}
+.pd25 .num25 label,.pd25 .pack25 select{font:inherit;margin:0;color:inherit}
+.pd25 .pack25+.num25{margin:0}
+.num25>div{display:flex;align-items:center;background:#ffffff85;border:1px solid #14244438;border-radius:10px}
+.pd25 .num25 button,.pd25 input#qty{width:46px;min-height:44px;padding:0;border:none;text-align:center;font-size:19px;font-weight:630;appearance:textfield}
+.pd25 #qty::-webkit-inner-spin-button{appearance:none}
+.sum25{padding:18px 20px;border-radius:12px;background:#f0f2f8}
+.sum25>span{font-size:15px;margin:0 0 5px}.sum25>strong{margin:12px 0 0;border-top:1px dashed #18243d54;padding-top:12px}
+.sum25 output{font-size:22px;letter-spacing:-.05em}
+.actions25{display:grid;grid-template-columns:1fr 1.35fr;gap:8px;margin-top:16px}
+body .pd25 .actions25 button,.pd25 .up25{font-size:17px;font-weight:760;border:1px solid var(--ink);padding:12px 4px;border-radius:10px;background:none;color:var(--ink);min-height:54px;width:100%}
+body .pd25 .actions25 #buy20,.pd25 .up25{background:var(--solid);border-color:var(--solid);color:#fff}
+body .pd25 .terms25{margin-top:14px;color:#545869;font-weight:500}
+.pd25 section{margin:clamp(45px,7vw,94px) 0 0;width:100%}
+.pd25 .note25,.pd25 .guide25,.pd25 .pour25,.pd25 .flavor25{display:grid;grid-template-columns:1fr 1fr;align-items:center;border-radius:20px;overflow:hidden}
+.note25,.flavor25{background:var(--paper)}
+.pd25 :is(.note25,.guide25,.pour25)>div,.pd25 .flavor25>div{padding:clamp(24px,5vw,80px)}
+.pd25 .guide25>div:first-child{grid-column:2;grid-row:1}
+.guide25>a,.measured25{position:relative;text-align:center}
+.guide25>a b,.measured25 b{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);background:white;border-radius:32px;padding:10px 16px;white-space:nowrap}
+.pd25 .measured25{background:#e4e4e4;padding:0}
+.pd25 dl{display:grid;grid-template-columns:30% 70%}
+.pd25 dt,.pd25 dd{border-top:1px solid #bac0d1;padding:11px 0;margin:0}.pd25 dt{font-weight:bold}
+.papers25>div,.flights25>div{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pd25 :is(.papers25,.flights25) a{display:grid;gap:4px;align-content:start}
+.pd25 :is(.papers25,.flights25) b{font-size:19px;margin-top:10px}
+.pd25 :is(.papers25,.flights25) .crop25{border-radius:12px}
+.pd25 :is(.papers25,.flights25) [aria-current] .crop25{outline:3px solid var(--solid);outline-offset:2px}
+.kit25{margin:80px 0 18px;padding-top:30px;display:flex;justify-content:space-between;gap:10px;border-top:1px solid #cacbd1;align-items:center}
+.kit25 b{font-size:25px}.kit25 a{font-weight:700}
+.pd25 .related25{margin-top:0;grid-template-columns:repeat(3,1fr)}
+.pd25 .up25{position:fixed;right:5%;bottom:max(16px,env(safe-area-inset-bottom));z-index:14;width:auto;padding:0 20px;border-radius:50px;box-shadow:0 3px 20px #14244428;min-height:46px;font-size:15px}
+.pd25 [hidden]{display:none!important}
+.soda .fizz25{width:min(91%,1180px);--ink:#1b1922;--solid:#1b1922;color:var(--ink)}
+.fizz25 .pPrice25{display:flex;align-items:center;gap:12px}
+.fizz25 .sum25{background:#eceae4}
+.fizz25 .frame25 #spin,.fizz25 .frame25 canvas{display:block;inset:0;width:100%;height:100%;position:absolute;touch-action:pan-y}
+.fizz25 .frame25 canvas{cursor:grab}.spinHint25{position:absolute;bottom:10px;left:0;right:0;text-align:center;pointer-events:none}
+.fizz25 .flavor25{border-radius:0;transform:rotate(-1deg)}
+.name25{font:1000 clamp(55px,9vw,142px)/1 M,sans-serif;letter-spacing:-.092em;margin:18px 0}
+body .flavor25 h2{font-size:clamp(24px,2.4vw,38px)}
+.meter25>div{display:grid;grid-template-columns:5em 1fr;align-items:center;margin:12px 0}
+.meter25 span{display:flex;gap:6px}
+.meter25 i{height:22px;border-radius:18px;background:#ffffff99;flex:1}.meter25 .on25{background:var(--ink)}
+body .meter25 p{font-size:15px}
+.fizz25 .pour25{border-radius:0}.fizz25 .pour25 .crop25{border-radius:50% 50% 5% 5%}
+@media(max-width:800px){
+ .pd25 .head25,.pd25 .note25,.pd25 .guide25,.pd25 .pour25,.pd25 .flavor25{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .pd25 .media25{position:relative;top:auto}
+ .pd25 .frame25{max-width:min(100%,460px);margin:auto}
+ .pd25 .trail25{padding:6px 0 11px}
+ .pd25 form{padding:22px 3px 0}
+ body .pd25 h1{font-size:29px;margin:7px 0}
+ .pd25 .price25{font-size:23px}
+ .pd25 .thumbs25 button,.pd25 .choices25 a{font-size:14px;padding:7px 11px;min-height:42px}
+ body .pd25 .spec25{margin:8px 0;line-height:1.55;font-size:16px}
+ .pd25 .num25,.pd25 .pack25{margin-top:16px;padding:11px 0}
+ .pd25 :is(.guide25,.pour25)>div{padding:20px 8px}
+ .pd25 .flavor25>div:first-child{padding-bottom:0}
+ .pd25 .flavor25>.meter25{padding-top:0}
+ .pd25 .pour25 .crop25{border-radius:14px}
+ .papers25>div,.flights25>div,.pd25 .related25{gap:9px}
+ .pd25 :is(.papers25,.flights25) b,.pd25 .related25 b{font-size:15px;line-height:1.4}
+ .pd25 :is(.papers25,.flights25) a,.kit25 a,.pd25 .related25 small{font-size:13px}
+ .kit25 b{font-size:19px}
+ .pd25 .related25 a{min-width:0}
+ .pd25 .related25 a span{font-size:14px}
+ .pd25 .thumbs25{gap:5px}
+}
+@media(max-width:370px){
+ .pd25 .thumbs25 button,.pd25 .choices25 a{padding:6px 8px;font-size:13px}
+ .sum25{padding:13px}
+}
+
+.pic>.crop25{position:absolute;display:block;inset:0;overflow:hidden}
+.grape25:before{background:url(assets/editorial25/grape.webp) center/cover}
+@media(max-width:800px){.pd25 .frame25{max-width: min(100%,45svh);min-width: min(100%,290px)}}
+@media(min-width:801px){.pd25 .frame25{max-width:min(100%,66vh);margin-inline:auto}}

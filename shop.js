@@ -5,6 +5,8 @@ const menu=food?'메뉴':'컬렉션',bagName=key==='forno'?'장바구니':food?'
 let bag=[],script
 try{bag=JSON.parse(localStorage.getItem(storage)||'[]')}catch{}
 function photo(i,alt){
+ if(soda&&i&&window.tile25)return '<div class="pic">'+tile25('fruit',i-1,alt)+'</div>'
+
  let n=food?3:2,x=i%n,y=Math.floor(i/n),rect=[x/n,y/n,1/n,1/n]
  if(key==='miel')rect=[[0,0,.666,.297],[.666,0,.334,.297],[0,.297,.333,.246],[.333,.297,.333,.246],[.666,.297,.334,.246],[0,.543,.333,.226],[.333,.543,.333,.226],[0,.769,.5,.231],[.667,.544,.333,.456]][i]
  const [l,t,w,h]=rect
@@ -83,12 +85,12 @@ function cart(review){
  }
 }
 let people=2
-function render(){dispose7();
+function render(){dispose7();if(soda)document.title='PLOP — 과일 스파클링';
  main.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});dispose7=()=>{};
  spin.hidden=true;document.body.append(spin)
  const page=location.hash.slice(1),i=Number(page.slice(1));document.body.classList.toggle('home7',['','home','maker'].includes(page))
  q('header').innerHTML='<a class="brand" href="#home">'+brand+'</a><nav><a href="#list">'+menu+'</a><a href="#about">'+(key==='forno'?'이야기':food?'매장 안내':'브랜드')+'</a></nav><a href="#bag">'+bagName+' ('+bag.reduce((a,b)=>a+b.n,0)+')</a>'
- if(/^p[0-5]$/.test(page)&&items[i]){detail(i);detail11(i);enhance20(i)}
+ if(/^p[0-5]$/.test(page)&&items[i]){if(soda&&window.popDetail25)popDetail25(i);else{detail(i);detail11(i);enhance20(i)}}
  else if(['bag','review'].includes(page))cart(page==='review')
  else if(page==='about')main.innerHTML=(key==='forno'?heritage20():'')+about()
  else if(page==='list'){

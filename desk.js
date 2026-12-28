@@ -15,25 +15,17 @@ function save(){q('#cart').textContent='장바구니 ('+Object.values(bag).reduc
 const image=i=>`<img src="assets/day/d${i}.webp" alt="${goods[i][0]}" width="740" height="740" style="height:auto">`
 function cards(ids){return ids.map(i=>`<a href="#p${i}"><figure>${image(i)}</figure><small>${goods[i][3]}</small><b>${goods[i][0]}</b><span>${won(goods[i][1])}</span></a>`).join('')||'<p>검색 결과가 없습니다.</p>'}
 function catalog(home){
- main.innerHTML=(home?`<section class="hero view"><div><b>01　 /　 COLOR NOTES</b><h1>책상 위에<br> 여름 한 칸.</h1><p>선명한 파랑과 부드러운 레몬빛으로<br>매일 쓰는 물건에 색을 더했어요.</p><a href="#p0" class="go">데일리 노트 보기　↗</a></div><img src="assets/day/day.webp" alt="데일리 노트, 트리오 펜과 메모 패드"></section>`:'')+`<a href="#kit" class="bundler23">나만의 문구 세트<span>예산에 맞춰 담기 ↗</span></a><section id="goods"><div class="line"><h2>Shop all.</h2><span id="count" aria-live="polite"></span></div><div class="filters"><nav>${cats.map((n,i)=>`<button data-cat="${i}">${n}</button>`).join('')}</nav><div class="search"><input type="search" aria-label="상품 검색" placeholder="상품 검색"><select aria-label="정렬"><option>추천순</option><option>낮은 가격순</option><option>높은 가격순</option></select></div></div><div class="grid"></div></section>`
+ main.innerHTML=(home?`<section class="hero view"><div><b>01　 /　 COLOR NOTES</b><h1>오늘의 노트는<br>어떤 색인가요?</h1><p>무지, 모눈, 줄지.<br>쓰는 방식에 맞춰 골라 보세요.</p><a href="#p0" class="go">데일리 노트 보기　↗</a></div><img src="assets/day/day.webp" alt="데일리 노트, 트리오 펜과 메모 패드"></section>`:'')+`<a href="#kit" class="bundler23">나만의 문구 세트<span>예산에 맞춰 담기 ↗</span></a><section id="goods"><div class="line"><h2>전체 상품</h2><span id="count" aria-live="polite"></span></div><div class="filters"><nav>${cats.map((n,i)=>`<button data-cat="${i}">${n}</button>`).join('')}</nav><div class="search"><input type="search" aria-label="상품 검색" placeholder="상품 검색"><select aria-label="정렬"><option>추천순</option><option>낮은 가격순</option><option>높은 가격순</option></select></div></div><div class="grid"></div></section>`
  const filter=()=>{let ids=goods.map((_,i)=>i).filter(i=>(!cat||goods[i][2]===cat)&&goods[i][0].includes(term.trim()));if(order)ids.sort((a,b)=>(goods[a][1]-goods[b][1])*(order===1?1:-1));q('.grid').innerHTML=cards(ids);q('#count').textContent=ids.length+'개 상품';main.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',cat===i))}
  main.querySelectorAll('button').forEach((x,i)=>x.onclick=()=>{cat=i;filter()});q('input').value=term;q('input').oninput=e=>{term=e.target.value;filter()};q('select').selectedIndex=order;q('select').onchange=e=>{order=e.target.selectedIndex;filter()};filter()
 }
 const qty=n=>`<div class="qty"><button aria-label="수량 줄이기">−</button><b>${n}</b><button aria-label="수량 늘리기">＋</button></div>`
 function pay(data,empty){let sum=0;const rows=Object.entries(data).map(([i,n])=>{const [name,price]=goods[i];sum+=price*n;return {name,price,n}});checkout20('Desk & Day',rows,[[ '택배 배송',sum>=50000?0:3200]],()=>{if(empty)bag={};save();location.hash='list'})}
-function product(i){
- let n=1;const [name,price,c,spec,headline,copy,other]=goods[i]
- main.innerHTML=`<a href="#list">← 상품 목록</a><section class="feature view"><div>${image(i)}</div><div><small>DESK & DAY　 /　 ${cats[c]}</small><h1>${name}</h1><strong>${won(price)}</strong><p>${spec}</p><div class="line">${qty(1)}<b id="sum">${won(price)}</b></div><div class="buy"><button id="add">장바구니</button><button class="go">바로 구매</button></div><details open><summary>상품 이야기</summary><p>${copy}</p></details><details><summary>배송과 교환</summary><p>택배 3,200원 · 5만원 이상 무료배송<br>교환 시 포장과 구성품을 보관해 주세요.</p></details></div></section>
- <section class="pair"><div><h2>${headline}</h2><p>${goods[other][0]}와 함께 두면 어떨까요?</p><a href="#p${other}">함께 쓰는 상품 보기 ↗</a></div><a href="#p${other}">${image(other)}</a></section><h2>이런 제품도 있어요.</h2><section class="grid">${cards([1,2,3].map(j=>(i+j)%9))}</section>`
- main.querySelectorAll('.qty button').forEach((b,j)=>b.onclick=()=>{n=Math.min(99,Math.max(1,n+(j?1:-1)));q('.qty b').textContent=n;q('#sum').textContent=won(n*price)})
- q('#add').onclick=()=>{if((bag[i]||0)+n>99){q('#add').textContent='최대 99개';return}bag[i]=(bag[i]||0)+n;save();location.hash='bag'}
- q('.go').onclick=()=>pay({[i]:n},false)
-}
 function cart(){
  const entries=Object.entries(bag),total=entries.reduce((a,[i,n])=>a+goods[i][1]*n,0),fee=total>=50000?0:3200
  main.innerHTML=`<section class="basket"><h2>장바구니</h2>${entries.length?entries.map(([i,n])=>`<div class="row"><a href="#p${i}">${image(i)}</a><a href="#p${i}">${goods[i][0]}<b>${won(goods[i][1]*n)}</b></a>${qty(n)}<button>삭제</button></div>`).join('')+`<p>상품 금액　${won(total)}　 +　배송비　${won(fee)}</p><button class="go">${won(total+fee)} 주문하기</button>`:'<p>장바구니가 비어 있어요.</p>'}<p><a href="#list">← 쇼핑 계속하기</a></p></section>`
  main.querySelectorAll('.row').forEach((row,j)=>row.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{const [i,n]=entries[j];if(k===2)delete bag[i];else bag[i]=Math.max(1,Math.min(99,n+(k?1:-1)));save();cart()}))
  if(q('.go'))q('.go').onclick=()=>pay(bag,true)
 }
-function render(){save();let page=location.hash.slice(1);if(page==='kit')bundle23();else if(page==='bag')cart();else if(/^p[0-8]$/.test(page))product(+page[1]);else{if(page==='list'){term='';cat=0}catalog(page!=='list')}scrollTo(0,0)}
+function render(){save();document.title='Desk & Day — 문구와 생활용품';let page=location.hash.slice(1);if(page==='kit')bundle23();else if(page==='bag')cart();else if(/^p[0-8]$/.test(page))deskDetail25(+page[1]);else{if(page==='list'){term='';cat=0}catalog(page!=='list')}scrollTo(0,0)}
 window.onhashchange=render;render()

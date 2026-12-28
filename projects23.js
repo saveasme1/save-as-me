@@ -25,12 +25,12 @@ const entries=[
 ['film','In Rotation','제품 영상','제품이 움직이는 모습을 보여 주고 싶은 브랜드','턴테이블의 움직임을 짧은 영상에 담았습니다.','촬영 구성 · 제품 연출','lite/orbit72','b']]
 const catalog=new Map(entries.map(([id,name,tag,who,how,scope,img,path])=>[id,{id,name,tag,who,how,scope,img:'assets/'+img+(img==='share16'?'.jpg':'.webp'),path,url:id+'.html'}]))
 const details={'kkachi.html#detail':'까치산 김치찌개 상세페이지'}
-for(const [n,labels] of Object.entries({soda:['유자 스파클링','라임 스파클링','포도 스파클링'],pearl:['스터드 귀걸이','진주 펜던트','오픈 링'],press:['활판 엽서','스튜디오 명함','그래픽 포스터']})){
+for(const [n,labels] of Object.entries({desk:['데일리 노트','트리오 펜 세트','포켓 트레이'],soda:['유자 스파클링','라임 스파클링','포도 스파클링'],pearl:['스터드 귀걸이','진주 펜던트','오픈 링'],press:['활판 엽서','스튜디오 명함','그래픽 포스터']})){
  labels.forEach((label,i)=>details[n+'.html#p'+i]=label)
 }
 for(const [url,name] of Object.entries(details)){
  const v=catalog.get(url.split('.')[0])
- catalog.set(url,{...v,name,url,id:url,tag:v.name+' · 상세페이지',scope:'상세페이지 · '+v.scope})
+ catalog.set(url,{...v,name,url,id:url,img:url.startsWith('desk.html')?'assets/day/d'+url.slice(-1)+'.webp':v.img,tag:v.name+' · 상세페이지',scope:'상세페이지 · '+v.scope})
 }
 const page=location.pathname.split('/').pop().split('.')[0]||'index',params=new URLSearchParams(location.search)
 const clean=ids=>[...new Set(Array.isArray(ids)?ids:[])].filter(id=>catalog.has(id)).slice(0,6)
